@@ -32,6 +32,7 @@ import {
   ServicesGrid,
 } from "@/components/site/Blocks";
 import { ClientsSection } from "@/components/site/Clients";
+import { CaseExamplesSection, TestimonialsSection } from "@/components/site/Testimonials";
 import { WhyUsSection } from "@/components/site/WhyUs";
 import { CorporateSection, PersonalSection } from "@/components/site/InvestigationSections";
 import { aboutContent, approachSteps, faqs, whatsappLink } from "@/lib/site";
@@ -404,6 +405,8 @@ function Home() {
 
       {/* Who we serve */}
       <ClientsSection />
+      <CaseExamplesSection />
+      <TestimonialsSection />
 
       <ConfidentialityBanner />
 

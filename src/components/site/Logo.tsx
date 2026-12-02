@@ -2,62 +2,42 @@ import { cn } from "@/lib/utils";
 
 /**
  * TRUE DETECTIVE logo: a navy hexagon with the "TD" monogram inside an amber
- * targeting reticle with a diagonal crosshair line. Source: /logo.png (public folder), a transparent PNG. It is
- * shown in a round navy badge so its white details stay visible on light pages;
- * the artwork is scaled to 84% so the crosshair line tips stay inside the circle.
+ * targeting reticle, cut by a diagonal crosshair line. Source: /logo.png (public
+ * folder). The PNG is a round navy disc with transparent corners, so it works on
+ * light and dark backgrounds without a separate badge.
  */
 export function Logo({
   className,
-  bare = false,
 }: {
   className?: string;
-  /** Show the transparent PNG as-is, with no navy badge (for light backgrounds). */
+  /** Kept for compatibility; the logo looks the same on every background. */
   bare?: boolean;
-  /** Kept for compatibility; the badge is navy on every background. */
   onDark?: boolean;
 }) {
-  if (bare) {
-    return (
-      <img
-        src="/logo.png"
-        alt="True Detective logo"
-        width={600}
-        height={600}
-        className={cn(
-          "animate-logo-pop aspect-square shrink-0 object-contain transition-transform duration-500 hover:scale-110 hover:rotate-6",
-          className,
-        )}
-      />
-    );
-  }
   return (
-    <span
+    <img
+      src="/logo.png"
+      alt="True Detective logo"
+      width={600}
+      height={600}
       className={cn(
-        "animate-logo inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full bg-navy transition-transform duration-500 hover:scale-110 hover:rotate-6",
+        "animate-logo-pop aspect-square shrink-0 object-contain transition-transform duration-500 hover:scale-110 hover:rotate-6",
         className,
       )}
-    >
-      <img
-        src="/logo.png"
-        alt="True Detective logo"
-        width={600}
-        height={600}
-        className="size-[84%] object-contain"
-      />
-    </span>
+    />
   );
 }
 
-// Reticle geometry in the logo PNG's own 1254x1254 square (circle centre is
-// about 627,615).
+// Reticle geometry in the logo PNG's own 1680x1680 square (the circle's centre
+// is about 833,844; the logo is very slightly taller than wide).
 const drawRings = [
-  { r: 537, delay: 0 },
-  { r: 495, delay: 0.25 },
-  { r: 422, delay: 0.5 },
+  { rx: 766, ry: 808, delay: 0 },
+  { rx: 681, ry: 718, delay: 0.25 },
+  { rx: 600, ry: 633, delay: 0.5 },
 ] as const;
 const drawLines = [
-  "M627 150V215M627 1015V1080M150 615H215M1040 615H1105",
-  "M110 1110L1135 135",
+  "M833 250V330M833 1360V1440M250 844H330M1336 844H1416",
+  "M105 1573L1572 98",
 ] as const;
 
 /**
@@ -93,20 +73,21 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
         className="animate-toss absolute inset-0 size-full select-none object-contain opacity-40"
       />
       <svg
-        viewBox="0 0 1254 1254"
+        viewBox="0 0 1680 1680"
         className="animate-lines-out absolute inset-0 size-full mix-blend-screen"
         fill="none"
         stroke="var(--accent)"
         strokeLinecap="round"
       >
         {drawRings.map((ring) => (
-          <circle
-            key={ring.r}
-            cx="627"
-            cy="615"
-            r={ring.r}
+          <ellipse
+            key={ring.rx}
+            cx="833"
+            cy="844"
+            rx={ring.rx}
+            ry={ring.ry}
             pathLength={1}
-            strokeWidth={ring.r > 500 ? 8 : 5}
+            strokeWidth={ring.rx > 700 ? 10 : 7}
             className="animate-stroke"
             style={{ animationDelay: `${ring.delay}s` }}
           />
@@ -116,7 +97,7 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
             key={d}
             d={d}
             pathLength={1}
-            strokeWidth={5}
+            strokeWidth={7}
             className="animate-stroke"
             style={{ animationDelay: `${0.9 + i * 0.35}s` }}
           />

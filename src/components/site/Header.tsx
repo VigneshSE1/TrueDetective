@@ -92,9 +92,10 @@ export function Header() {
               </div>
             ) : (
               <Link
-                key={l.to}
+                key={l.label}
                 to={l.to}
-                activeOptions={{ exact: l.to === "/" }}
+                {...("hash" in l ? { hash: l.hash } : {})}
+                activeOptions={{ exact: l.to === "/", includeHash: true }}
                 activeProps={{ className: "text-foreground" }}
                 inactiveProps={{ className: "text-muted-foreground" }}
                 className="whitespace-nowrap text-sm font-medium transition-colors hover:text-foreground"
@@ -167,8 +168,9 @@ export function Header() {
                 </div>
               ) : (
                 <Link
-                  key={l.to}
+                  key={l.label}
                   to={l.to}
+                  {...("hash" in l ? { hash: l.hash } : {})}
                   onClick={() => setOpen(false)}
                   className="border-b border-border/60 py-3 text-sm font-medium text-foreground last:border-0"
                 >

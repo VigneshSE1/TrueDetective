@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" font-family="'Helvetica Neue', Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset=".55" stop-color="#121c3a"/><stop offset="1" stop-color="#1a2750"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d4893a" stop-opacity=".30"/><stop offset="1" stop-color="#d4893a" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8fa6e0" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/><rect width="1600" height="1200" fill="url(#grid)"/>
+<circle cx="800" cy="560" r="560" fill="url(#glow)"/>
+<g fill="none" stroke="#d4893a" stroke-width="5" stroke-linecap="square" opacity=".7"><path d="M70 150V70h80M1450 70h80v80M1530 1050v80h-80M150 1130H70v-80"/></g>
+
+<g transform="translate(120 250) rotate(-4)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="24" font-weight="700" fill="#8fa6e0" letter-spacing="3">WHAT THE HUSBAND NOTICED</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#d4893a" opacity=".5"/>
+<g transform="translate(270 290)"><rect x="-80" y="-130" width="160" height="260" rx="28" fill="#0a1124" stroke="#d4893a" stroke-width="7"/><rect x="-60" y="-100" width="120" height="180" rx="10" fill="#16224a"/><circle cy="102" r="10" fill="#d4893a"/><rect x="-42" y="-78" width="84" height="12" rx="6" fill="#f3e9d8" opacity=".8"/><rect x="-42" y="-50" width="60" height="10" rx="5" fill="#f3e9d8" opacity=".4"/><rect x="-42" y="-26" width="70" height="10" rx="5" fill="#f3e9d8" opacity=".4"/><circle cx="46" cy="-110" r="22" fill="#e5675b"/></g>
+<text x="270" y="490" text-anchor="middle" font-size="36" font-weight="700" fill="#f3e9d8">Always on her phone</text>
+<text x="270" y="540" text-anchor="middle" font-size="26" fill="#f3e9d8" opacity=".65">unusual activities, a strong doubt</text>
+</g>
+
+<g transform="translate(800 560)"><circle r="95" fill="#0b1226" fill-opacity=".7" stroke="#d4893a" stroke-width="16"/><path d="M68 68L150 150" stroke="#d4893a" stroke-width="26" stroke-linecap="round"/></g>
+
+<g transform="translate(940 250) rotate(3)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="24" font-weight="700" fill="#e5675b" letter-spacing="3">WHAT WE OBSERVED</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#e5675b" opacity=".6"/>
+<g transform="translate(270 270)">
+<path d="M-190 90V30c0-20 14-34 34-38l50-12 40-46c8-9 18-14 30-14h110c14 0 24 6 32 18l36 44 50 10c20 4 34 18 34 40v58z" fill="#0a1124" stroke="#d4893a" stroke-width="7" stroke-linejoin="round" transform="scale(.6)"/>
+<g transform="translate(-52 -26)"><circle r="20" fill="#d4893a" opacity=".9"/><path d="M-30 40c0-32 14-48 30-48s30 16 30 48z" fill="#d4893a" opacity=".9"/></g>
+<g transform="translate(34 -26)"><circle r="20" fill="#f3e9d8" opacity=".9"/><path d="M-30 40c0-32 14-48 30-48s30 16 30 48z" fill="#f3e9d8" opacity=".9"/></g>
+<circle cx="-110" cy="62" r="24" fill="#0a1124" stroke="#d4893a" stroke-width="7"/><circle cx="106" cy="62" r="24" fill="#0a1124" stroke="#d4893a" stroke-width="7"/>
+</g>
+<text x="270" y="400" text-anchor="middle" font-size="36" font-weight="700" fill="#f3e9d8">Picked up by a car</text>
+<text x="270" y="444" text-anchor="middle" font-size="26" fill="#f3e9d8" opacity=".65">closer than usual</text>
+<rect x="40" y="480" width="460" height="3" rx="1.5" fill="#e5675b" opacity=".35"/>
+<g transform="translate(70 535)"><circle r="24" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-8 -9l8 8 14 -15M-8 -9" fill="none" stroke="#e5675b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="115" y="545" font-size="27" font-weight="600" fill="#f3e9d8">Reported to the husband</text>
+</g>
+</svg>

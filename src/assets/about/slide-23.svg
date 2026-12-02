@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" font-family="'Helvetica Neue', Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset=".55" stop-color="#121c3a"/><stop offset="1" stop-color="#1a2750"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d4893a" stop-opacity=".30"/><stop offset="1" stop-color="#d4893a" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8fa6e0" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/><rect width="1600" height="1200" fill="url(#grid)"/>
+<circle cx="800" cy="560" r="560" fill="url(#glow)"/>
+<g fill="none" stroke="#d4893a" stroke-width="5" stroke-linecap="square" opacity=".7"><path d="M70 150V70h80M1450 70h80v80M1530 1050v80h-80M150 1130H70v-80"/></g>
+
+<g transform="translate(120 250) rotate(-4)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="26" font-weight="700" fill="#8fa6e0" letter-spacing="6">WHAT THEY CLAIMED</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#d4893a" opacity=".5"/>
+<g transform="translate(270 250)"><circle r="62" cy="-20" fill="#d4893a" opacity=".9"/><path d="M-110 120c0-86 50-134 110-134s110 48 110 134z" fill="#d4893a" opacity=".9"/></g>
+<text x="270" y="490" text-anchor="middle" font-size="120" font-weight="800" fill="#d4893a">34</text>
+<text x="270" y="540" text-anchor="middle" font-size="28" fill="#f3e9d8" opacity=".7" letter-spacing="4">YEARS OLD</text>
+</g>
+
+<g transform="translate(800 560)"><circle r="95" fill="#0b1226" fill-opacity=".7" stroke="#d4893a" stroke-width="16"/><path d="M68 68L150 150" stroke="#d4893a" stroke-width="26" stroke-linecap="round"/></g>
+
+<g transform="translate(940 250) rotate(3)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="26" font-weight="700" fill="#e5675b" letter-spacing="6">WHAT WE FOUND</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#e5675b" opacity=".6"/>
+<text x="270" y="290" text-anchor="middle" font-size="150" font-weight="800" fill="#f3e9d8">46</text>
+<text x="270" y="340" text-anchor="middle" font-size="28" fill="#f3e9d8" opacity=".7" letter-spacing="4">ACTUAL AGE</text>
+<rect x="40" y="395" width="460" height="4" rx="2" fill="#e5675b" opacity=".35"/>
+<g transform="translate(90 480)"><path d="M0 24C-34 -2 -44 -16 -44 -32a24 24 0 0 1 44 -12 24 24 0 0 1 44 12C44 -16 34 -2 0 24z" fill="none" stroke="#e5675b" stroke-width="7" stroke-linejoin="round"/><path d="M-60 -2h26l12 -22 20 44 12 -22h26" fill="none" stroke="#e5675b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="scale(.7) translate(-10 20)"/></g>
+<text x="170" y="474" font-size="34" font-weight="700" fill="#f3e9d8">Medical problems</text>
+<text x="170" y="512" font-size="24" fill="#f3e9d8" opacity=".6">also identified</text>
+</g>
+</svg>
