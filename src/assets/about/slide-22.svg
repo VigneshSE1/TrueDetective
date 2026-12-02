@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" font-family="'Helvetica Neue', Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset=".55" stop-color="#121c3a"/><stop offset="1" stop-color="#1a2750"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d4893a" stop-opacity=".30"/><stop offset="1" stop-color="#d4893a" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8fa6e0" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/><rect width="1600" height="1200" fill="url(#grid)"/>
+<circle cx="800" cy="560" r="560" fill="url(#glow)"/>
+<g fill="none" stroke="#d4893a" stroke-width="5" stroke-linecap="square" opacity=".7"><path d="M70 150V70h80M1450 70h80v80M1530 1050v80h-80M150 1130H70v-80"/></g>
+
+<g transform="translate(120 250) rotate(-4)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="26" font-weight="700" fill="#8fa6e0" letter-spacing="6">WHAT THEY CLAIMED</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#d4893a" opacity=".5"/>
+<g transform="translate(90 220)"><rect x="-60" y="-34" width="120" height="68" rx="30" fill="#0a1124" stroke="#d4893a" stroke-width="5"/><path d="M-30 0h24M-18 -12v24" stroke="#d4893a" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="-8" r="7" fill="#d4893a"/><circle cx="42" cy="8" r="7" fill="#d4893a"/></g>
+<text x="180" y="212" font-size="40" font-weight="700" fill="#f3e9d8">Game Developer</text>
+<text x="180" y="258" font-size="26" fill="#f3e9d8" opacity=".6">Chennai-based company</text>
+<rect x="40" y="320" width="460" height="130" rx="16" fill="#0a1124" stroke="#d4893a" stroke-opacity=".6" stroke-width="3"/>
+<text x="70" y="362" font-size="22" font-weight="600" fill="#8fa6e0" letter-spacing="4">SALARY</text>
+<text x="70" y="425" font-size="58" font-weight="800" fill="#d4893a">₹80,000 / month</text>
+<g transform="translate(60 520)"><circle r="26" fill="#0b1226" stroke="#8fa6e0" stroke-width="5"/><path d="M-11 1l8 9 16-19" fill="none" stroke="#8fa6e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="105" y="530" font-size="26" fill="#f3e9d8" opacity=".7">As told to the family</text>
+</g>
+
+<g transform="translate(800 560)"><circle r="95" fill="#0b1226" fill-opacity=".7" stroke="#d4893a" stroke-width="16"/><path d="M68 68L150 150" stroke="#d4893a" stroke-width="26" stroke-linecap="round"/><path d="M-30 -5l22 24 44-52" fill="none" stroke="#d4893a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/></g>
+
+<g transform="translate(940 250) rotate(3)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="26" font-weight="700" fill="#e5675b" letter-spacing="6">WHAT WE FOUND</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#e5675b" opacity=".6"/>
+<g font-size="34" font-weight="700" fill="#f3e9d8">
+<g transform="translate(70 200)"><circle r="26" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-10 -10l20 20M10 -10l-20 20" stroke="#e5675b" stroke-width="6" stroke-linecap="round"/></g>
+<text x="120" y="212">Unemployed</text><text x="120" y="250" font-size="24" font-weight="400" opacity=".6">for the past 5 months</text>
+<g transform="translate(70 350)"><circle r="26" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-10 -10l20 20M10 -10l-20 20" stroke="#e5675b" stroke-width="6" stroke-linecap="round"/></g>
+<text x="120" y="362">Overseas job search</text><text x="120" y="400" font-size="24" font-weight="400" opacity=".6">looking for opportunities abroad</text>
+<g transform="translate(70 500)"><circle r="26" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-10 -10l20 20M10 -10l-20 20" stroke="#e5675b" stroke-width="6" stroke-linecap="round"/></g>
+<text x="120" y="522">Degree incomplete</text>
+</g>
+</g>
+</svg>

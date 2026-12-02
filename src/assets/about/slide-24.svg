@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" font-family="'Helvetica Neue', Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset=".55" stop-color="#121c3a"/><stop offset="1" stop-color="#1a2750"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d4893a" stop-opacity=".30"/><stop offset="1" stop-color="#d4893a" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8fa6e0" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/><rect width="1600" height="1200" fill="url(#grid)"/>
+<circle cx="800" cy="560" r="560" fill="url(#glow)"/>
+<g fill="none" stroke="#d4893a" stroke-width="5" stroke-linecap="square" opacity=".7"><path d="M70 150V70h80M1450 70h80v80M1530 1050v80h-80M150 1130H70v-80"/></g>
+
+<g transform="translate(120 250) rotate(-4)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="24" font-weight="700" fill="#8fa6e0" letter-spacing="3">WHAT THE COMPANY SAW</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#d4893a" opacity=".5"/>
+<g transform="translate(60 150)">
+<rect x="0" y="40" width="70" height="200" rx="8" fill="#d4893a" opacity=".9"/><rect x="100" y="80" width="70" height="160" rx="8" fill="#d4893a" opacity=".75"/><rect x="200" y="130" width="70" height="110" rx="8" fill="#d4893a" opacity=".6"/><rect x="300" y="170" width="70" height="70" rx="8" fill="#d4893a" opacity=".45"/>
+<path d="M30 20L135 60 235 110 335 150" fill="none" stroke="#e5675b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 126l40 28-44 8" fill="none" stroke="#e5675b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 250H400" stroke="#8fa6e0" stroke-width="3" opacity=".5"/>
+</g>
+<text x="60" y="470" font-size="36" font-weight="700" fill="#f3e9d8">Sales below usual</text>
+<g transform="translate(60 500)"><rect width="300" height="64" rx="32" fill="#0a1124" stroke="#d4893a" stroke-opacity=".6" stroke-width="3"/><circle cx="34" cy="32" r="10" fill="#d4893a"/><text x="62" y="41" font-size="24" fill="#f3e9d8" opacity=".8">Inside talk in the team</text></g>
+</g>
+
+<g transform="translate(800 560)"><circle r="95" fill="#0b1226" fill-opacity=".7" stroke="#d4893a" stroke-width="16"/><path d="M68 68L150 150" stroke="#d4893a" stroke-width="26" stroke-linecap="round"/></g>
+
+<g transform="translate(940 250) rotate(3)">
+<rect width="540" height="600" rx="26" fill="#16224a" stroke="#d4893a" stroke-width="6"/>
+<text x="40" y="70" font-size="26" font-weight="700" fill="#e5675b" letter-spacing="6">WHAT WE FOUND</text>
+<rect x="40" y="105" width="460" height="4" rx="2" fill="#e5675b" opacity=".6"/>
+<g transform="translate(60 150)">
+<rect width="190" height="170" rx="18" fill="#0a1124" stroke="#d4893a" stroke-width="5"/>
+<rect x="30" y="35" width="130" height="14" rx="6" fill="#f3e9d8" opacity=".8"/><rect x="30" y="68" width="100" height="10" rx="5" fill="#f3e9d8" opacity=".4"/><rect x="30" y="92" width="115" height="10" rx="5" fill="#f3e9d8" opacity=".4"/>
+<text x="95" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#d4893a" letter-spacing="3">EMPLOYER</text>
+<g transform="translate(250 0)"><rect width="190" height="170" rx="18" fill="#0a1124" stroke="#e5675b" stroke-width="5"/><g transform="translate(95 70)"><rect x="-44" y="-18" width="88" height="36" rx="18" fill="none" stroke="#e5675b" stroke-width="6" transform="rotate(-35)"/><path d="M-6 6l24-24" stroke="#e5675b" stroke-width="6" transform="rotate(0)" opacity="0"/></g><text x="95" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#e5675b" letter-spacing="3">2ND UNIT</text></g>
+<path d="M190 85h60" stroke="#e5675b" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/>
+</g>
+<g transform="translate(70 405)"><circle r="26" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-10 -10l20 20M10 -10l-20 20" stroke="#e5675b" stroke-width="6" stroke-linecap="round"/></g>
+<text x="120" y="418" font-size="32" font-weight="700" fill="#f3e9d8">Silent partner</text><text x="120" y="452" font-size="23" fill="#f3e9d8" opacity=".6">in another pharma unit</text>
+<g transform="translate(70 515)"><circle r="26" fill="#0b1226" stroke="#e5675b" stroke-width="5"/><path d="M-10 -10l20 20M10 -10l-20 20" stroke="#e5675b" stroke-width="6" stroke-linecap="round"/></g>
+<text x="120" y="528" font-size="32" font-weight="700" fill="#f3e9d8">Managing it in parallel</text>
+</g>
+</svg>
