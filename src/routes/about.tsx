@@ -10,21 +10,14 @@ import {
 } from "@/components/site/Blocks";
 import { aboutContent, approachSteps } from "@/lib/site";
 
-const title = "About TRUE DETECTIVE | Investigation Agency Tamil Nadu";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+
+const title = "About Our Investigation Agency in Chennai | TRUE DETECTIVE";
 const description =
   "Learn how TRUE DETECTIVE approaches private investigation and corporate intelligence - discreet enquiries, verification and fact-based reporting across Tamil Nadu.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ title, description, path: "/about", jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])] }),
   component: About,
 });
 

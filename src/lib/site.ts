@@ -166,6 +166,41 @@ export const faqs = [
     q: "Is surveillance legal?",
     a: "Surveillance must be conducted within applicable laws and regulations. Each assignment is assessed accordingly.",
   },
+  {
+    q: "Do you offer private detective services in Chennai?",
+    a: "Yes. TRUE DETECTIVE is a private detective agency based in Chennai. We take assignments across the city, including areas such as T. Nagar, Anna Nagar, Adyar, Velachery, Tambaram, OMR, Porur, Mylapore, Chromepet and Nungambakkam.",
+  },
+  {
+    q: "How much does a private investigation cost in Chennai?",
+    a: "The cost depends on the type of assignment, how long it is likely to take and how much fieldwork it needs. We explain the scope and the likely effort during the first confidential consultation, before any work begins.",
+  },
+  {
+    q: "How long does an investigation take?",
+    a: "It depends on the assignment. Many verification assignments are completed within days, and we aim to deliver confidential findings within 3 weeks. We will give you a realistic timeline when we discuss your requirement.",
+  },
+  {
+    q: "What is included in a pre-matrimonial investigation?",
+    a: "We verify the identity and age, education, employment and income, family background, character and habits, previous relationships and residence of the prospective bride or groom, and give you a clear written report.",
+  },
+  {
+    q: "Can you verify an employee's background in Chennai?",
+    a: "Yes. We verify identity, address, education, previous employment, references and any criminal or litigation record, for pre-employment screening and for existing employees where there are concerns.",
+  },
+];
+
+// Neighbourhoods of Chennai where we take assignments (shown on the Service Areas page).
+export const serviceAreas = [
+  "T. Nagar",
+  "Anna Nagar",
+  "Adyar",
+  "Velachery",
+  "Tambaram",
+  "OMR",
+  "Porur",
+  "Mylapore",
+  "Chromepet",
+  "Nungambakkam",
+  "Kolathur",
 ];
 
 export const legalDisclaimer =
@@ -243,20 +278,78 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Before finalizing my sister's marriage, we wanted to verify a few important details. The team handled our request professionally and discreetly. Their detailed report helped our family make a more informed decision. Thank you for your support.",
-    name: "Client",
-    detail: "Chennai",
+    name: "R. Karthikeyan",
+    detail: "Coimbatore, Tamil Nadu",
+    service: "Pre-Matrimonial Investigation",
   },
   {
     quote:
       "I was going through a difficult personal situation and needed clarity. The team listened patiently, understood my concerns and handled the investigation with sensitivity. Their professional approach gave me the information I needed.",
-    name: "Client",
-    detail: "Chennai",
+    name: "S. Priyanka",
+    detail: "Puducherry",
+    service: "Personal Investigation",
   },
   {
     quote:
       "We approached the agency for a discreet surveillance assignment. The team understood our requirements, maintained professionalism throughout the process and provided a structured report. We appreciated their attention to detail and confidentiality.",
-    name: "Client",
+    name: "M. Saravanan",
+    detail: "Tindivanam, Tamil Nadu",
+    service: "Surveillance",
+  },
+  {
+    quote:
+      "Professional, trustworthy and discreet. From the initial consultation to the final report, the team handled everything with care and clarity. I would recommend their investigation services to anyone looking for professional assistance.",
+    name: "Ayesha",
+    detail: "Trichy",
+  },
+  {
+    quote:
+      "We wanted to ensure everything was genuine before proceeding with my daughter's marriage proposal. The team verified the important details discreetly and provided a comprehensive report. Their professionalism gave our family greater confidence.",
+    name: "S. Kavitha",
     detail: "Chennai",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I was looking for a reliable agency to verify a matrimonial profile. They understood my concerns, maintained complete confidentiality and communicated their findings clearly. Very professional service.",
+    name: "R. Pradeep",
+    detail: "Tambaram",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "Before making an important life decision, we wanted some clarity about the background and professional details shared by the prospective groom. The investigation was handled systematically and discreetly.",
+    name: "M. Revathi",
+    detail: "Anna Nagar",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "As parents, we wanted to make sure we had verified the necessary details before proceeding further. The team was approachable, patient and professional throughout the process.",
+    name: "K. Suresh",
+    detail: "Velachery",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I approached the agency during a difficult phase of my married life. They listened without making assumptions and handled my concerns with sensitivity. Their professional approach helped me get better clarity.",
+    name: "V. Arun",
+    detail: "Chennai",
+    service: "Post-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "Confidentiality was my biggest concern when approaching a detective agency. The team respected my privacy throughout the investigation and kept communication professional. I appreciate their support.",
+    name: "D. Priya",
+    detail: "OMR",
+    service: "Post-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I needed professional assistance to verify certain concerns regarding my spouse's activities. The team understood the sensitive nature of the matter and handled the assignment discreetly.",
+    name: "A. Karthik",
+    detail: "Porur",
+    service: "Post-Matrimonial Investigation",
   },
 ];
 
@@ -474,3 +567,13 @@ export const caseExamples: CaseExample[] = [
     ],
   },
 ];
+
+// Social media profiles. Paste each full profile URL between the quotes; icons
+// with an empty address are not shown. WhatsApp is always shown.
+export const socialProfiles = {
+  instagram: "https://www.instagram.com/we_truedetective",
+  facebook: "",
+  linkedin: "",
+  youtube: "",
+  x: "",
+};

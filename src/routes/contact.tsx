@@ -6,23 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHero, ConfidentialityBanner } from "@/components/site/Blocks";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { mapEmbedSrc, site, whatsappLink } from "@/lib/site";
 
-const title = "Contact Us | Confidential Consultation | TRUE DETECTIVE";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+
+const title = "Contact a Detective Agency in Chennai | TRUE DETECTIVE";
 const description =
   "Get in touch with TRUE DETECTIVE for a confidential consultation. Share your name, contact number and requirement and our team will get back to you.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ title, description, path: "/contact", jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])] }),
   component: Contact,
 });
 
@@ -146,6 +140,12 @@ function Contact() {
                 <p className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-accent" /> {site.addressDisplay}
                 </p>
+              </div>
+              <div className="mt-6 border-t border-border pt-5">
+                <p className="mb-3 font-display text-xs tracking-[0.2em] text-accent uppercase">
+                  Follow us
+                </p>
+                <SocialLinks />
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border border-border shadow-elegant">

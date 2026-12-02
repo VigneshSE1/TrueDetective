@@ -28,22 +28,22 @@ export function Header() {
           : "border-transparent bg-background",
       )}
     >
-      <div className="container-td flex h-24 items-center justify-between gap-6">
+      <div className="container-td flex h-16 items-center justify-between gap-6">
         <Link
           to="/"
           className="group flex items-center gap-3 leading-none"
           onClick={() => setOpen(false)}
         >
-          <Logo bare className="size-16 sm:size-[5.5rem]" />
+          <Logo bare className="size-11 sm:size-14" />
           <span className="flex flex-col">
-            <Wordmark className="text-xl sm:text-2xl" />
-            <span className="mt-1 whitespace-nowrap text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <Wordmark className="text-base sm:text-lg" />
+            <span className="mt-1 whitespace-nowrap text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">
               {site.descriptor}
             </span>
           </span>
         </Link>
 
-        <nav className="font-display hidden items-center gap-5 xl:flex">
+        <nav className="font-display hidden items-center gap-4 xl:flex">
           {navLinks.map((l) =>
             l.to === "/services" ? (
               <div key={l.to} className="group relative">
@@ -51,7 +51,7 @@ export function Header() {
                   to={l.to}
                   activeProps={{ className: "text-foreground" }}
                   inactiveProps={{ className: "text-muted-foreground" }}
-                  className="inline-flex items-center gap-1 whitespace-nowrap py-7 text-sm font-medium transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-1 whitespace-nowrap py-5 text-sm font-medium transition-colors hover:text-foreground"
                 >
                   {l.label}
                   <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -107,7 +107,7 @@ export function Header() {
         </nav>
 
         <div className="font-display hidden xl:block">
-          <Button asChild variant="accent">
+          <Button asChild variant="accent" size="sm">
             <Link to="/contact">Confidential Consultation</Link>
           </Button>
         </div>

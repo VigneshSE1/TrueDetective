@@ -66,7 +66,7 @@ export function TestimonialsSection() {
                 <span className="text-sm">
                   <span className="block font-semibold text-foreground">{t.name}</span>
                   <span className="block text-muted-foreground">
-                    {[t.detail, t.service].filter(Boolean).join(" · ")}
+                    {[t.service, t.detail].filter(Boolean).join(" · ")}
                   </span>
                 </span>
               </figcaption>

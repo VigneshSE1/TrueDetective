@@ -7,21 +7,14 @@ import {
   ServicesGrid,
 } from "@/components/site/Blocks";
 
-const title = "Investigation Services | Corporate, Fraud & Matrimonial | TRUE DETECTIVE";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+
+const title = "Private Detective Services in Chennai | TRUE DETECTIVE";
 const description =
-  "Pre and post-matrimonial investigation, employment verification, missing person tracing, surveillance, insurance claim investigation, corporate intelligence, due diligence and fraud investigation in Tamil Nadu.";
+  "Private detective services in Chennai: pre and post-matrimonial investigation, employee background verification, corporate and fraud investigation, missing person tracing and surveillance.";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ title, description, path: "/services", jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])] }),
   component: Services,
 });
 

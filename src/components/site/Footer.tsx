@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 import { Logo, Wordmark } from "@/components/site/Logo";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { site, whatsappLink, legalDisclaimer } from "@/lib/site";
 
 const footerLinks = [
@@ -8,6 +9,9 @@ const footerLinks = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Contact", to: "/contact" },
+  { label: "Matrimonial Investigation", to: "/matrimonial-investigation" },
+  { label: "Areas We Serve", to: "/areas" },
+  { label: "FAQs", to: "/faqs" },
   { label: "Privacy Policy", to: "/privacy" },
   { label: "Terms & Conditions", to: "/terms" },
 ] as const;
@@ -57,6 +61,12 @@ export function Footer() {
           <p className="flex items-start gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0" /> {site.addressDisplay}
           </p>
+          <div className="pt-3">
+            <p className="mb-3 font-display text-xs tracking-[0.2em] text-accent uppercase">
+              Follow us
+            </p>
+            <SocialLinks onDark />
+          </div>
         </div>
       </div>
 

@@ -10,6 +10,7 @@ import {
 } from "@/components/site/Blocks";
 import { services, approachSteps } from "@/lib/site";
 import { getServicePage } from "@/lib/service-pages";
+import { breadcrumbJsonLd, pageHead, serviceJsonLd, serviceSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services_/$slug")({
   loader: ({ params }) => {
@@ -19,19 +20,27 @@ export const Route = createFileRoute("/services_/$slug")({
     return { page, service };
   },
   head: ({ loaderData }) => {
+    const seo = loaderData ? serviceSeo[loaderData.service.slug] : undefined;
     const title = loaderData
-      ? `${loaderData.service.title} in Chennai | TRUE DETECTIVE`
+      ? (seo?.title ?? `${loaderData.service.title} in Chennai | TRUE DETECTIVE`)
       : "Service | TRUE DETECTIVE";
-    const description = loaderData?.service.description ?? "";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
+    const description = seo?.description ?? loaderData?.service.description ?? "";
+    if (!loaderData) return pageHead({ title, description, path: "/services" });
+    const { service } = loaderData;
+    const path = `/services/${service.slug}`;
+    return pageHead({
+      title,
+      description,
+      path,
+      jsonLd: [
+        serviceJsonLd(service),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path },
+        ]),
       ],
-    };
+    });
   },
   notFoundComponent: () => (
     <section className="section-y">

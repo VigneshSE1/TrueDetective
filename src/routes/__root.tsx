@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { businessJsonLd, ogImage, siteKeywords } from "@/lib/seo";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ServicePopup } from "@/components/site/ServicePopup";
@@ -76,14 +77,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "True Detective" },
-      { name: "description", content: "True Detective" },
-      { property: "og:title", content: "True Detective" },
-      { property: "og:description", content: "True Detective" },
+      { title: "Private Investigation & Corporate Intelligence | TRUE DETECTIVE" },
+      {
+        name: "description",
+        content:
+          "TRUE DETECTIVE provides discreet private investigation, surveillance, verification and corporate intelligence services across Tamil Nadu.",
+      },
+      { name: "keywords", content: siteKeywords },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "theme-color", content: "#0b1a35" },
+      { name: "author", content: "TRUE DETECTIVE" },
+      { name: "geo.region", content: "IN-TN" },
+      { name: "geo.placename", content: "Chennai" },
+      { property: "og:site_name", content: "TRUE DETECTIVE" },
+      { property: "og:locale", content: "en_IN" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/og-image.jpg" },
+      { property: "og:image", content: ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "TRUE DETECTIVE: private investigation and corporate intelligence, Chennai" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: ogImage },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd) }],
     links: [
       {
         rel: "stylesheet",
@@ -101,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>
