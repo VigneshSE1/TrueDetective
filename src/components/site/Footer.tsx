@@ -9,6 +9,9 @@ const footerLinks = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Contact", to: "/contact" },
+  { label: "Matrimonial Investigation", to: "/matrimonial-investigation" },
+  { label: "Areas We Serve", to: "/areas" },
+  { label: "FAQs", to: "/faqs" },
   { label: "Privacy Policy", to: "/privacy" },
   { label: "Terms & Conditions", to: "/terms" },
 ] as const;

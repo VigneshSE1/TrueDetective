@@ -166,6 +166,41 @@ export const faqs = [
     q: "Is surveillance legal?",
     a: "Surveillance must be conducted within applicable laws and regulations. Each assignment is assessed accordingly.",
   },
+  {
+    q: "Do you offer private detective services in Chennai?",
+    a: "Yes. TRUE DETECTIVE is a private detective agency based in Chennai. We take assignments across the city, including areas such as T. Nagar, Anna Nagar, Adyar, Velachery, Tambaram, OMR, Porur, Mylapore, Chromepet and Nungambakkam.",
+  },
+  {
+    q: "How much does a private investigation cost in Chennai?",
+    a: "The cost depends on the type of assignment, how long it is likely to take and how much fieldwork it needs. We explain the scope and the likely effort during the first confidential consultation, before any work begins.",
+  },
+  {
+    q: "How long does an investigation take?",
+    a: "It depends on the assignment. Many verification assignments are completed within days, and we aim to deliver confidential findings within 3 weeks. We will give you a realistic timeline when we discuss your requirement.",
+  },
+  {
+    q: "What is included in a pre-matrimonial investigation?",
+    a: "We verify the identity and age, education, employment and income, family background, character and habits, previous relationships and residence of the prospective bride or groom, and give you a clear written report.",
+  },
+  {
+    q: "Can you verify an employee's background in Chennai?",
+    a: "Yes. We verify identity, address, education, previous employment, references and any criminal or litigation record, for pre-employment screening and for existing employees where there are concerns.",
+  },
+];
+
+// Neighbourhoods of Chennai where we take assignments (shown on the Service Areas page).
+export const serviceAreas = [
+  "T. Nagar",
+  "Anna Nagar",
+  "Adyar",
+  "Velachery",
+  "Tambaram",
+  "OMR",
+  "Porur",
+  "Mylapore",
+  "Chromepet",
+  "Nungambakkam",
+  "Kolathur",
 ];
 
 export const legalDisclaimer =

@@ -36,24 +36,17 @@ import { ClientsSection } from "@/components/site/Clients";
 import { CaseExamplesSection, TestimonialsSection } from "@/components/site/Testimonials";
 import { WhyUsSection } from "@/components/site/WhyUs";
 import { CorporateSection, PersonalSection } from "@/components/site/InvestigationSections";
-import { aboutContent, approachSteps, faqs, whatsappLink } from "@/lib/site";
+import { aboutContent, approachSteps, faqs, serviceAreas, whatsappLink } from "@/lib/site";
 import { LogoTagline, LogoWatermark, Wordmark } from "@/components/site/Logo";
 
-const title = "Private Investigation & Corporate Intelligence | TRUE DETECTIVE";
+import { faqJsonLd, pageHead } from "@/lib/seo";
+
+const title = "Private Detective Agency in Chennai | Confidential Investigations";
 const description =
-  "TRUE DETECTIVE provides discreet private investigation, surveillance, verification and corporate intelligence services across Tamil Nadu.";
+  "TRUE DETECTIVE is a private detective agency in Chennai offering confidential pre and post-matrimonial investigation, employee background verification, corporate investigation, surveillance and missing person tracing.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ title, description, path: "/", jsonLd: [faqJsonLd] }),
   component: Home,
 });
 
@@ -582,6 +575,33 @@ function Home() {
       <TestimonialsSection />
 
       <ConfidentialityBanner />
+
+      {/* Areas we serve */}
+      <section className="border-y border-border bg-surface">
+        <div className="container-td py-14">
+          <p className="eyebrow">Private detective agency in Chennai</p>
+          <h2 className="mt-3 text-2xl sm:text-3xl">Investigation services across Chennai</h2>
+          <ul className="mt-6 flex flex-wrap gap-2.5">
+            {serviceAreas.map((a) => (
+              <li key={a}>
+                <Link
+                  to="/areas"
+                  className="inline-flex rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                >
+                  {a}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/matrimonial-investigation"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase hover:text-accent"
+          >
+            Matrimonial investigation in Chennai
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="section-y">

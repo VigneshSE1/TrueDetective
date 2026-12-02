@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AreasRouteImport } from './routes/areas'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as MatrimonialInvestigationRouteImport } from './routes/matrimonial-investigation'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 
@@ -25,11 +28,27 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasRoute = AreasRouteImport.update({
+  id: '/areas',
+  path: '/areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatrimonialInvestigationRoute =
+  MatrimonialInvestigationRouteImport.update({
+    id: '/matrimonial-investigation',
+    path: '/matrimonial-investigation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -44,14 +63,20 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -59,23 +84,53 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/services': typeof ServicesRoute
   '/services_/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/services' | '/services/$slug'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/areas'
+    | '/contact'
+    | '/faqs'
+    | '/matrimonial-investigation'
+    | '/services'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/services' | '/services/$slug'
+  to:
+    | '/'
+    | '/about'
+    | '/areas'
+    | '/contact'
+    | '/faqs'
+    | '/matrimonial-investigation'
+    | '/services'
+    | '/services/$slug'
   id:
-    '__root__' | '/' | '/about' | '/contact' | '/services' | '/services_/$slug'
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/areas'
+    | '/contact'
+    | '/faqs'
+    | '/matrimonial-investigation'
+    | '/services'
+    | '/services_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AreasRoute: typeof AreasRoute
   ContactRoute: typeof ContactRoute
+  FaqsRoute: typeof FaqsRoute
+  MatrimonialInvestigationRoute: typeof MatrimonialInvestigationRoute
   ServicesRoute: typeof ServicesRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
 }
@@ -96,11 +151,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas': {
+      id: '/areas'
+      path: '/areas'
+      fullPath: '/areas'
+      preLoaderRoute: typeof AreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/matrimonial-investigation': {
+      id: '/matrimonial-investigation'
+      path: '/matrimonial-investigation'
+      fullPath: '/matrimonial-investigation'
+      preLoaderRoute: typeof MatrimonialInvestigationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -123,7 +199,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AreasRoute: AreasRoute,
   ContactRoute: ContactRoute,
+  FaqsRoute: FaqsRoute,
+  MatrimonialInvestigationRoute: MatrimonialInvestigationRoute,
   ServicesRoute: ServicesRoute,
   ServicesSlugRoute: ServicesSlugRoute,
 }
