@@ -243,20 +243,78 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Before finalizing my sister's marriage, we wanted to verify a few important details. The team handled our request professionally and discreetly. Their detailed report helped our family make a more informed decision. Thank you for your support.",
-    name: "Client",
-    detail: "Chennai",
+    name: "R. Karthikeyan",
+    detail: "Coimbatore, Tamil Nadu",
+    service: "Pre-Matrimonial Investigation",
   },
   {
     quote:
       "I was going through a difficult personal situation and needed clarity. The team listened patiently, understood my concerns and handled the investigation with sensitivity. Their professional approach gave me the information I needed.",
-    name: "Client",
-    detail: "Chennai",
+    name: "S. Priyanka",
+    detail: "Puducherry",
+    service: "Personal Investigation",
   },
   {
     quote:
       "We approached the agency for a discreet surveillance assignment. The team understood our requirements, maintained professionalism throughout the process and provided a structured report. We appreciated their attention to detail and confidentiality.",
-    name: "Client",
+    name: "M. Saravanan",
+    detail: "Tindivanam, Tamil Nadu",
+    service: "Surveillance",
+  },
+  {
+    quote:
+      "Professional, trustworthy and discreet. From the initial consultation to the final report, the team handled everything with care and clarity. I would recommend their investigation services to anyone looking for professional assistance.",
+    name: "Ayesha",
+    detail: "Trichy",
+  },
+  {
+    quote:
+      "We wanted to ensure everything was genuine before proceeding with my daughter's marriage proposal. The team verified the important details discreetly and provided a comprehensive report. Their professionalism gave our family greater confidence.",
+    name: "S. Kavitha",
     detail: "Chennai",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I was looking for a reliable agency to verify a matrimonial profile. They understood my concerns, maintained complete confidentiality and communicated their findings clearly. Very professional service.",
+    name: "R. Pradeep",
+    detail: "Tambaram",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "Before making an important life decision, we wanted some clarity about the background and professional details shared by the prospective groom. The investigation was handled systematically and discreetly.",
+    name: "M. Revathi",
+    detail: "Anna Nagar",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "As parents, we wanted to make sure we had verified the necessary details before proceeding further. The team was approachable, patient and professional throughout the process.",
+    name: "K. Suresh",
+    detail: "Velachery",
+    service: "Pre-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I approached the agency during a difficult phase of my married life. They listened without making assumptions and handled my concerns with sensitivity. Their professional approach helped me get better clarity.",
+    name: "V. Arun",
+    detail: "Chennai",
+    service: "Post-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "Confidentiality was my biggest concern when approaching a detective agency. The team respected my privacy throughout the investigation and kept communication professional. I appreciate their support.",
+    name: "D. Priya",
+    detail: "OMR",
+    service: "Post-Matrimonial Investigation",
+  },
+  {
+    quote:
+      "I needed professional assistance to verify certain concerns regarding my spouse's activities. The team understood the sensitive nature of the matter and handled the assignment discreetly.",
+    name: "A. Karthik",
+    detail: "Porur",
+    service: "Post-Matrimonial Investigation",
   },
 ];
 
@@ -474,3 +532,13 @@ export const caseExamples: CaseExample[] = [
     ],
   },
 ];
+
+// Social media profiles. Paste each full profile URL between the quotes; icons
+// with an empty address are not shown. WhatsApp is always shown.
+export const socialProfiles = {
+  instagram: "https://www.instagram.com/we_truedetective",
+  facebook: "",
+  linkedin: "",
+  youtube: "",
+  x: "",
+};

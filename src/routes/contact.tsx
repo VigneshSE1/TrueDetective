@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHero, ConfidentialityBanner } from "@/components/site/Blocks";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { mapEmbedSrc, site, whatsappLink } from "@/lib/site";
 
 const title = "Contact Us | Confidential Consultation | TRUE DETECTIVE";
@@ -146,6 +147,12 @@ function Contact() {
                 <p className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-accent" /> {site.addressDisplay}
                 </p>
+              </div>
+              <div className="mt-6 border-t border-border pt-5">
+                <p className="mb-3 font-display text-xs tracking-[0.2em] text-accent uppercase">
+                  Follow us
+                </p>
+                <SocialLinks />
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border border-border shadow-elegant">
