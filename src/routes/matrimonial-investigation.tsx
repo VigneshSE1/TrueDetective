@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Matrimonial Investigation Services in Chennai | TRUE DETECTIVE";
 const description =
-  "Matrimonial detective agency in Chennai: confidential pre-matrimonial verification before a marriage and discreet post-matrimonial investigation when something in a marriage does not add up.";
+  "Matrimonial detective agency in Chennai: confidential pre-matrimonial verification and discreet post-matrimonial investigation.";
 
 export const Route = createFileRoute("/matrimonial-investigation")({
   head: () =>

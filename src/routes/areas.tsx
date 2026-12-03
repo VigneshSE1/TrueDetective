@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Areas We Serve in Chennai | Detective Agency | TRUE DETECTIVE";
 const description =
-  "TRUE DETECTIVE is a private detective agency in Chennai. We take confidential investigation assignments across T. Nagar, Anna Nagar, Adyar, Velachery, Tambaram, OMR, Porur, Mylapore, Chromepet, Nungambakkam and Kolathur.";
+  "Private detective agency in Chennai serving T. Nagar, Anna Nagar, Adyar, Velachery, Tambaram, OMR, Porur, Mylapore, Chromepet and Nungambakkam.";
 
 export const Route = createFileRoute("/areas")({
   head: () =>

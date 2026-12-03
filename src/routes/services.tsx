@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Private Detective Services in Chennai | TRUE DETECTIVE";
 const description =
-  "Private detective services in Chennai: pre and post-matrimonial investigation, employee background verification, corporate and fraud investigation, missing person tracing and surveillance.";
+  "Private detective services in Chennai: matrimonial investigation, employee background checks, corporate and fraud investigation, missing persons, surveillance.";
 
 export const Route = createFileRoute("/services")({
   head: () => pageHead({ title, description, path: "/services", jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])] }),

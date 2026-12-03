@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Case Studies | Private Detective Agency in Chennai | TRUE DETECTIVE";
 const description =
-  "Real assignments from TRUE DETECTIVE, a private detective agency in Chennai: pre and post-matrimonial investigations, employee investigation and surveillance, with details removed to protect privacy.";
+  "Case studies from a private detective agency in Chennai: matrimonial, employee and surveillance investigations, with details removed for privacy.";
 
 export const Route = createFileRoute("/cases")({
   head: () =>

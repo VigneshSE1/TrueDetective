@@ -1,9 +1,12 @@
-import { Facebook, Instagram, Linkedin, MessageCircle, Twitter, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import type { LucideIcon } from "lucide-react";
 import { socialProfiles, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const platforms: { key: keyof typeof socialProfiles; label: string; icon: LucideIcon }[] = [
+type IconComponent = LucideIcon | typeof WhatsAppIcon;
+
+const platforms: { key: keyof typeof socialProfiles; label: string; icon: IconComponent }[] = [
   { key: "instagram", label: "Instagram", icon: Instagram },
   { key: "facebook", label: "Facebook", icon: Facebook },
   { key: "linkedin", label: "LinkedIn", icon: Linkedin },
@@ -14,7 +17,7 @@ const platforms: { key: keyof typeof socialProfiles; label: string; icon: Lucide
 /** Round social icons. Only profiles with a URL in lib/site.ts are shown, plus WhatsApp. */
 export function SocialLinks({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   const items = [
-    { label: "WhatsApp", href: whatsappLink, icon: MessageCircle },
+    { label: "WhatsApp", href: whatsappLink, icon: WhatsAppIcon as IconComponent },
     ...platforms
       .filter((p) => socialProfiles[p.key])
       .map((p) => ({ label: p.label, href: socialProfiles[p.key], icon: p.icon })),

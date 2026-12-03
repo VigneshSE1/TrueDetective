@@ -2,7 +2,7 @@ import { faqs, serviceAreas, services, site, socialProfiles } from "@/lib/site";
 
 // Public address of the website. Used for canonical links, social previews,
 // the sitemap and structured data. Change it here if the domain is different.
-export const siteUrl = "https://truedetective.co.in";
+export const siteUrl = "https://www.truedetective.co.in";
 
 export const ogImage = `${siteUrl}/og-image.jpg`;
 
@@ -32,22 +32,22 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
   "pre-matrimonial-verification": {
     title: "Pre-Matrimonial Investigation in Chennai | TRUE DETECTIVE",
     description:
-      "Confidential pre-matrimonial investigation in Chennai. We verify identity, age, education, employment, income, family background and character of a prospective bride or groom before you decide.",
+      "Confidential pre-matrimonial investigation in Chennai: we verify age, education, job, income, family background and character before you decide.",
   },
   "post-marriage-investigation": {
     title: "Post-Matrimonial Investigation in Chennai | TRUE DETECTIVE",
     description:
-      "Discreet post-matrimonial investigation in Chennai. Lawful fact-finding and surveillance where a spouse's conduct, finances or undisclosed facts are a concern, with a confidential report.",
+      "Discreet post-matrimonial investigation in Chennai: lawful fact-finding and surveillance on a spouse's conduct or undisclosed facts, with a confidential report.",
   },
   "employment-verification": {
     title: "Employee Background Verification in Chennai | TRUE DETECTIVE",
     description:
-      "Employee background verification in Chennai: identity, address, education, previous employment, references and litigation checks for pre-employment screening and existing staff.",
+      "Employee background verification in Chennai: identity, address, education, past employment, references and litigation checks for new and existing staff.",
   },
   "corporate-intelligence": {
     title: "Corporate Investigation Services in Chennai | TRUE DETECTIVE",
     description:
-      "Corporate investigation services in Chennai: due diligence, fraud and misconduct enquiries, partner and vendor checks, asset verification and brand protection for businesses.",
+      "Corporate investigation services in Chennai: due diligence, fraud and misconduct enquiries, vendor checks, asset verification and brand protection.",
   },
   "missing-person-tracing": {
     title: "Missing-Person Investigation Services in Chennai | TRUE DETECTIVE",
@@ -77,7 +77,7 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
   "litigation-support-fact-finding": {
     title: "Litigation Support & Fact Finding in Chennai | TRUE DETECTIVE",
     description:
-      "Litigation support and fact-finding in Chennai for clients and legal professionals: evidence gathering, background of parties and case-ready organisation of findings.",
+      "Litigation support and fact-finding in Chennai for clients and lawyers: evidence gathering, background of parties and case-ready findings.",
   },
 };
 
@@ -121,7 +121,7 @@ export const businessJsonLd: JsonLd = {
   name: site.name,
   alternateName: "True Detective",
   description:
-    "Private detective agency in Chennai, Tamil Nadu: pre and post-matrimonial investigation, employee background verification, corporate investigation, surveillance, missing person tracing and more.",
+    "Private detective agency in Chennai, Tamil Nadu: matrimonial investigation, employee background checks, corporate investigation, surveillance and missing person tracing.",
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   image: ogImage,

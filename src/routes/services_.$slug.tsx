@@ -68,12 +68,14 @@ function ServiceDetail() {
   const gradient = `linear-gradient(135deg, ${from}, ${to})`;
   const image = serviceImages[service.slug];
   const others = services.filter((s) => s.slug !== service.slug);
+  // Heading matches the search title, e.g. "Pre-Matrimonial Investigation in Chennai"
+  const seoTitle = serviceSeo[service.slug]?.title.split(" | ")[0] ?? service.title;
 
   return (
     <>
       <PageHero
         eyebrow="Services"
-        title={service.title}
+        title={seoTitle}
         description={page.headline}
         animateTitle
       >
@@ -94,6 +96,10 @@ function ServiceDetail() {
               {page.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              <p>
+                TRUE DETECTIVE provides {service.title.toLowerCase()} from our office in Kolathur,
+                Chennai, and takes assignments across Chennai and Tamil Nadu.
+              </p>
             </div>
           </div>
           <div className="relative lg:pr-5 lg:pb-5">
@@ -208,6 +214,20 @@ function ServiceDetail() {
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
                 >
                   {o.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold tracking-widest uppercase">
+            {[
+              { to: "/matrimonial-investigation", label: "Matrimonial investigation in Chennai" },
+              { to: "/cases", label: "Case studies" },
+              { to: "/areas", label: "Areas we serve" },
+              { to: "/faqs", label: "FAQs" },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="inline-flex items-center gap-2 hover:text-accent">
+                  {l.label} <ArrowRight className="size-3.5" />
                 </Link>
               </li>
             ))}
