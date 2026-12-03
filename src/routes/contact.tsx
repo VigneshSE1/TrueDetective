@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHero, ConfidentialityBanner } from "@/components/site/Blocks";
 import { SocialLinks } from "@/components/site/SocialLinks";
-import { mapEmbedSrc, site, whatsappLink } from "@/lib/site";
+import { autoReplyMessage, mapEmbedSrc, site, whatsappLink } from "@/lib/site";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
@@ -109,6 +109,11 @@ function Contact() {
               <Button type="submit" variant="accent" size="xl" className="w-full sm:w-auto">
                 Send
               </Button>
+              {submitted && (
+                <p className="rounded-lg border border-accent/50 bg-accent/10 p-4 text-base font-medium leading-relaxed text-foreground">
+                  {autoReplyMessage}
+                </p>
+              )}
               {submitted && (
                 <p className="text-sm text-muted-foreground">
                   WhatsApp should have opened in a new tab with your details pre-filled. If it

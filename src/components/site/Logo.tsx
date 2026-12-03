@@ -8,36 +8,46 @@ import { cn } from "@/lib/utils";
  */
 export function Logo({
   className,
+  banner = false,
+  nav = false,
 }: {
   className?: string;
+  /** The navigation-bar logo: navy hexagon on a white background, blended into the light header. */
+  nav?: boolean;
+  /** Use the white-hexagon banner artwork (footer) instead of the navigation-bar logo. */
+  banner?: boolean;
   /** Kept for compatibility; the logo looks the same on every background. */
   bare?: boolean;
   onDark?: boolean;
 }) {
   return (
     <img
-      src="/logo.png"
+      src={banner ? "/logo-banner.png" : nav ? "/logo-nav.jpg" : "/logo.png"}
       alt="True Detective logo"
       width={600}
       height={600}
       className={cn(
-        "animate-logo-pop aspect-square shrink-0 object-contain transition-transform duration-500 hover:scale-110 hover:rotate-6",
+        "aspect-square shrink-0 object-contain",
+        // The navigation-bar logo stays still. Other logos keep their pop-in and hover tilt.
+        nav
+          ? "mix-blend-multiply"
+          : "animate-logo-pop transition-transform duration-500 hover:scale-110 hover:rotate-6",
         className,
       )}
     />
   );
 }
 
-// Reticle geometry in the logo PNG's own 1680x1680 square (the circle's centre
-// is about 833,844; the logo is very slightly taller than wide).
+// Reticle geometry in the banner logo PNG's own 1110x1110 square (circle centre
+// is 555,555; the artwork is very slightly taller than wide).
 const drawRings = [
-  { rx: 766, ry: 808, delay: 0 },
-  { rx: 681, ry: 718, delay: 0.25 },
-  { rx: 600, ry: 633, delay: 0.5 },
+  { rx: 478, ry: 505, delay: 0 },
+  { rx: 428, ry: 452, delay: 0.25 },
+  { rx: 375, ry: 396, delay: 0.5 },
 ] as const;
 const drawLines = [
-  "M833 250V330M833 1360V1440M250 844H330M1336 844H1416",
-  "M105 1573L1572 98",
+  "M555 70V150M555 960V1040M70 555H150M960 555H1040",
+  "M101 1009L1019 89",
 ] as const;
 
 /**
@@ -50,7 +60,7 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
   if (!toss) {
     return (
       <img
-        src="/logo.png"
+        src="/logo-banner.png"
         alt=""
         aria-hidden
         width={600}
@@ -66,14 +76,14 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
   return (
     <div aria-hidden className={cn("pointer-events-none relative aspect-square", className)}>
       <img
-        src="/logo.png"
+        src="/logo-banner.png"
         alt=""
         width={600}
         height={600}
         className="animate-toss absolute inset-0 size-full select-none object-contain opacity-40"
       />
       <svg
-        viewBox="0 0 1680 1680"
+        viewBox="0 0 1110 1110"
         className="animate-lines-out absolute inset-0 size-full mix-blend-screen"
         fill="none"
         stroke="var(--accent)"
@@ -82,12 +92,12 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
         {drawRings.map((ring) => (
           <ellipse
             key={ring.rx}
-            cx="833"
-            cy="844"
+            cx="555"
+            cy="555"
             rx={ring.rx}
             ry={ring.ry}
             pathLength={1}
-            strokeWidth={ring.rx > 700 ? 10 : 7}
+            strokeWidth={ring.rx > 450 ? 8 : 5}
             className="animate-stroke"
             style={{ animationDelay: `${ring.delay}s` }}
           />

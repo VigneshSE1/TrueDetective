@@ -124,7 +124,6 @@ export function CaseExamplesSection() {
           animate
           eyebrow="From Our Cases"
           title="When the Facts Differ From the Story"
-          subtitle="Real assignments, shared with details removed to protect everyone's privacy."
         />
         <div ref={ref} className="mt-12 grid gap-6">
           {caseExamples.map((c) => (

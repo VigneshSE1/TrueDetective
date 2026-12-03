@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AreasRouteImport } from './routes/areas'
+import { Route as CasesRouteImport } from './routes/cases'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as MatrimonialInvestigationRouteImport } from './routes/matrimonial-investigation'
@@ -31,6 +32,11 @@ const AboutRoute = AboutRouteImport.update({
 const AreasRoute = AreasRouteImport.update({
   id: '/areas',
   path: '/areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasesRoute = CasesRouteImport.update({
+  id: '/cases',
+  path: '/cases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/areas': typeof AreasRoute
+  '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/areas': typeof AreasRoute
+  '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/areas': typeof AreasRoute
+  '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/areas'
+    | '/cases'
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/areas'
+    | '/cases'
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/areas'
+    | '/cases'
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AreasRoute: typeof AreasRoute
+  CasesRoute: typeof CasesRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   MatrimonialInvestigationRoute: typeof MatrimonialInvestigationRoute
@@ -156,6 +169,13 @@ declare module '@tanstack/react-router' {
       path: '/areas'
       fullPath: '/areas'
       preLoaderRoute: typeof AreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cases': {
+      id: '/cases'
+      path: '/cases'
+      fullPath: '/cases'
+      preLoaderRoute: typeof CasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AreasRoute: AreasRoute,
+  CasesRoute: CasesRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   MatrimonialInvestigationRoute: MatrimonialInvestigationRoute,
