@@ -34,7 +34,7 @@ export function Header() {
           className="group flex items-center gap-3 leading-none"
           onClick={() => setOpen(false)}
         >
-          <Logo bare className="size-11 sm:size-14" />
+          <Logo nav className="size-14 sm:size-[3.75rem]" />
           <span className="flex flex-col">
             <Wordmark className="text-base sm:text-lg" />
             <span className="mt-1 whitespace-nowrap text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">

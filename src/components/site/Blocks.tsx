@@ -68,6 +68,10 @@ export function useInView<T extends Element>(threshold = 0.2) {
       setInView(true);
       return;
     }
+    // A very tall element can never be `threshold` visible on a short screen, so
+    // it would stay hidden forever. Cap the threshold to what fits in the viewport.
+    const height = el.getBoundingClientRect().height;
+    const fits = height > 0 ? (window.innerHeight * 0.35) / height : threshold;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -75,7 +79,7 @@ export function useInView<T extends Element>(threshold = 0.2) {
           io.disconnect();
         }
       },
-      { threshold },
+      { threshold: Math.max(0.01, Math.min(threshold, fits)) },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -411,7 +415,7 @@ export function ServicesGrid({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
           >
             <div
               className={cn(
-                "relative aspect-[16/8] overflow-hidden bg-navy",
+                "relative aspect-[4/3] overflow-hidden bg-navy",
                 wide && "lg:aspect-auto lg:w-1/3 lg:shrink-0",
               )}
             >

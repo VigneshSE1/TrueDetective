@@ -22,7 +22,7 @@ export function Footer() {
       <div className="container-td grid gap-12 py-16 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <Logo onDark className="size-20 ring-2 ring-accent/50" />
+            <Logo banner onDark className="size-20" />
             <Wordmark onDark className="text-2xl" />
           </div>
           <p className="mt-2 text-sm text-navy-foreground/60">{site.descriptor}</p>

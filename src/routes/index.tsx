@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Clock,
@@ -33,10 +33,10 @@ import {
   ServicesGrid,
 } from "@/components/site/Blocks";
 import { ClientsSection } from "@/components/site/Clients";
-import { CaseExamplesSection, TestimonialsSection } from "@/components/site/Testimonials";
+import { TestimonialsSection } from "@/components/site/Testimonials";
 import { WhyUsSection } from "@/components/site/WhyUs";
 import { CorporateSection, PersonalSection } from "@/components/site/InvestigationSections";
-import { aboutContent, approachSteps, faqs, serviceAreas, whatsappLink } from "@/lib/site";
+import { aboutContent, approachSteps, faqs, whatsappLink } from "@/lib/site";
 import { LogoTagline, LogoWatermark, Wordmark } from "@/components/site/Logo";
 
 import { faqJsonLd, pageHead } from "@/lib/seo";
@@ -225,150 +225,14 @@ function Home() {
     <>
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-navy text-navy-foreground">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-          <div className="animate-grid-move absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#8fa6e0_1px,transparent_1px),linear-gradient(to_bottom,#8fa6e0_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
-          {/* footprints walking along the bottom */}
-          {Array.from({ length: 9 }).map((_, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 20 34"
-              className="animate-step absolute size-5 text-accent"
-              style={{
-                left: `${6 + i * 10}%`,
-                bottom: i % 2 === 0 ? "96px" : "122px",
-                transform: `rotate(${i % 2 === 0 ? 78 : 102}deg)`,
-                animationDelay: `${i * 0.7}s`,
-              }}
-              fill="currentColor"
-            >
-              <ellipse cx="10" cy="11" rx="8" ry="11" />
-              <ellipse cx="10" cy="28" rx="6" ry="5.5" />
-            </svg>
-          ))}
-          {/* surveillance: a car drives across with a motorbike tailing it */}
-          <div className="absolute inset-x-0 bottom-0 h-16 border-t border-navy-foreground/10 bg-navy-foreground/[0.03]">
-            <div className="animate-road absolute inset-x-0 top-1/2 h-[2px] [background-image:repeating-linear-gradient(to_right,rgb(143_166_224/0.35)_0_28px,transparent_28px_56px)]" />
-          </div>
-          <div className="animate-ride absolute bottom-2 left-0 w-48">
-            <svg viewBox="0 0 180 64" className="w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <g className="animate-bob">
-                {/* body */}
-                <path d="M10 48V38q0-5 6-6l28-4 14-16h50l26 16 30 6q6 2 6 8v6z" fill="#d4893a" stroke="#f3e9d8" strokeWidth="2" />
-                {/* lower shade */}
-                <path d="M10 44h160v4H10z" fill="#0b1a35" opacity=".35" stroke="none" />
-                {/* windows */}
-                <path d="M62 28l12-13h20v13z" fill="#0f2142" stroke="#f3e9d8" strokeWidth="1.5" />
-                <path d="M98 28V15h8l20 13z" fill="#0f2142" stroke="#f3e9d8" strokeWidth="1.5" />
-                <path d="M64 27l9-10" stroke="#8fa6e0" strokeWidth="1.5" opacity=".6" />
-                {/* door line, handles, mirror */}
-                <path d="M96 28v17" stroke="#8a4f12" strokeWidth="1.6" />
-                <path d="M84 33h8M104 33h8" stroke="#f3e9d8" strokeWidth="2" />
-                <path d="M128 28l6-2 2 3z" fill="#8a4f12" stroke="none" />
-                {/* lights */}
-                <path d="M10 36h5v7h-5z" fill="#e5675b" stroke="none" />
-                <path d="M160 36q10 0 10 5h-10z" fill="#fff4c4" stroke="#d4893a" strokeWidth="1.5" />
-                <path d="M170 40l24-5v10z" fill="#fff4c4" opacity=".16" stroke="none" />
-                {/* roof antenna */}
-                <path d="M72 12l-4-8" stroke="#8fa6e0" strokeWidth="1.5" />
-              </g>
-              {[44, 140].map((cx) => (
-                <g key={cx}>
-                  <circle cx={cx} cy="48" r="15" fill="#0b1a35" />
-                  <circle cx={cx} cy="48" r="13" fill="#0b1a35" stroke="#2a3a66" strokeWidth="5" />
-                  <circle cx={cx} cy="48" r="8.5" stroke="#f3e9d8" strokeWidth="2" />
-                  <g className="animate-wheel">
-                    {[0, 72, 144].map((r) => (
-                      <path key={r} d={`M${cx - 8} 48h16`} stroke="#8fa6e0" strokeWidth="1.8" transform={`rotate(${r} ${cx} 48)`} />
-                    ))}
-                    <circle cx={cx} cy="48" r="2.4" fill="#d4893a" />
-                  </g>
-                </g>
-              ))}
-            </svg>
-          </div>
-          <div
-            className="animate-ride absolute bottom-1.5 left-0 w-36"
-            style={{ animationDelay: "1.7s" }}
-          >
-            <svg viewBox="0 0 160 96" className="w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              {/* body, rider and camera bob together on the suspension */}
-              <g className="animate-bob">
-                {/* exhaust */}
-                <path d="M58 70L36 74l-10-2" stroke="#8fa6e0" strokeWidth="5" />
-                {/* engine block */}
-                <path d="M60 52h34l4 14-6 8H64l-8-10z" fill="#1d2b52" stroke="#d4893a" strokeWidth="2.5" />
-                <path d="M66 58h22M66 64h22" stroke="#d4893a" strokeWidth="1.8" opacity=".7" />
-                {/* swingarm and front fork */}
-                <path d="M32 66l30-8" stroke="#d4893a" strokeWidth="4.5" />
-                <path d="M129 66l-19-33" stroke="#e8c690" strokeWidth="4.5" />
-                {/* seat and fuel tank */}
-                <path d="M34 44q8-6 22-4l10-2q10-6 26-2l8 2q4 4 0 8l-8 4H44z" fill="#d4893a" stroke="#f3e9d8" strokeWidth="1.8" />
-                <path d="M52 40q12-4 22-2" stroke="#f3e9d8" strokeWidth="1.5" opacity=".6" />
-                {/* front fender and headlight */}
-                <path d="M113 52q16-14 32 0" stroke="#d4893a" strokeWidth="4" />
-                <path d="M112 36l8-4" stroke="#f3e9d8" strokeWidth="3.5" />
-                <circle cx="119" cy="41" r="5.5" fill="#fff4c4" stroke="#d4893a" strokeWidth="2" />
-                <path d="M124 41l30-5v10z" fill="#fff4c4" opacity=".16" stroke="none" />
-                {/* rider: jacket, arms, legs, helmet */}
-                <path d="M62 38l12-18" stroke="#f3e9d8" strokeWidth="9" />
-                <path d="M74 24l30 10" stroke="#f3e9d8" strokeWidth="5.5" />
-                <path d="M60 42l16 14 6 10" stroke="#8fa6e0" strokeWidth="7" />
-                <path d="M82 66l8 0" stroke="#d4893a" strokeWidth="5" />
-                <circle cx="78" cy="14" r="9.5" fill="#d4893a" stroke="#f3e9d8" strokeWidth="2" />
-                <path d="M80 11h9a3 3 0 0 1 0 6h-9z" fill="#0b1a35" />
-                <circle cx="71" cy="8" r="2.6" fill="#e5675b" className="animate-blink" />
-              </g>
-              {/* wheels */}
-              {[32, 129].map((cx) => (
-                <g key={cx}>
-                  <circle cx={cx} cy="68" r="20" fill="#0b1a35" stroke="#2a3a66" strokeWidth="6" />
-                  <circle cx={cx} cy="68" r="15" stroke="#d4893a" strokeWidth="2.5" />
-                  <g className="animate-wheel">
-                    {[0, 60, 120].map((r) => (
-                      <path key={r} d={`M${cx - 14} 68h28`} stroke="#8fa6e0" strokeWidth="1.8" transform={`rotate(${r} ${cx} 68)`} />
-                    ))}
-                    <circle cx={cx} cy="68" r="3.5" fill="#d4893a" />
-                  </g>
-                </g>
-              ))}
-            </svg>
-          </div>
-          {/* magnifying glass gliding across, as if searching */}
-          <svg
-            viewBox="0 0 120 120"
-            className="animate-search absolute bottom-[14%] left-0 size-24 text-accent opacity-30"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="7"
-            strokeLinecap="round"
-          >
-            <circle cx="50" cy="50" r="34" />
-            <path d="M75 75L108 108" strokeWidth="11" />
-            <path d="M32 40a22 22 0 0 1 16-14" strokeWidth="4" opacity=".7" />
-          </svg>
-          <div className="animate-drift absolute -top-10 -left-24 size-96 rounded-full bg-accent/15 blur-3xl" />
-          <div className="animate-drift-slow absolute -right-10 bottom-0 size-[28rem] rounded-full bg-[#2c4a8a]/30 blur-3xl" />
-          {[
-            { left: "8%", delay: "0s" },
-            { left: "22%", delay: "3s" },
-            { left: "38%", delay: "6s" },
-            { left: "55%", delay: "1.5s" },
-            { left: "68%", delay: "4.5s" },
-            { left: "82%", delay: "7.5s" },
-            { left: "93%", delay: "2.5s" },
-          ].map((p) => (
-            <span
-              key={p.left}
-              className="animate-particle absolute bottom-6 size-1.5 rounded-full bg-accent"
-              style={{ left: p.left, animationDelay: p.delay }}
-            />
-          ))}
-        </div>
-        <div className="absolute top-1/2 right-[4%] -z-10 hidden -translate-y-1/2 flex-col items-center lg:flex">
+        <div className="absolute top-1/2 right-[4%] -z-10 hidden -translate-y-1/2 lg:block">
           <LogoWatermark toss className="size-[30rem]" />
-          <LogoTagline className="-mt-4" delay={1.4} />
         </div>
-        <div className="container-td w-full pt-8 pb-24">
+        {/* tagline centred under the logo, on the same line as the buttons */}
+        <div className="absolute right-[4%] bottom-[3.25rem] hidden w-[30rem] justify-center lg:flex">
+          <LogoTagline delay={1.4} />
+        </div>
+        <div className="container-td w-full pt-8 pb-36">
           <div className="max-w-3xl">
             <Wordmark
               className="animate-rise block text-2xl sm:text-3xl lg:text-4xl"
@@ -378,22 +242,22 @@ function Home() {
             <p className="eyebrow animate-rise mt-3" style={{ animationDelay: "0.5s" }}>Private Investigation &amp; Corporate Intelligence</p>
             <h1 className="mt-4 text-4xl leading-[1.06] sm:text-5xl lg:text-[clamp(2.6rem,6.4vh,3.6rem)]">
               {["When", "Facts", "Matter,", "We", "Investigate."].map((word, i) => (
-                <span
-                  key={word}
-                  className={`animate-word mr-[0.28em] ${word === "Investigate." ? "text-accent" : ""}`}
-                  style={{ animationDelay: `${0.8 + i * 0.16}s` }}
-                >
-                  {word}
-                </span>
+                <Fragment key={word}>
+                  {/* "Investigate." always starts the second line */}
+                  {word === "Investigate." && <br />}
+                  <span
+                    className={`animate-word mr-[0.28em] ${word === "Investigate." ? "text-accent" : ""}`}
+                    style={{ animationDelay: `${0.8 + i * 0.16}s` }}
+                  >
+                    {word}
+                  </span>
+                </Fragment>
               ))}
             </h1>
             <div
-              className="animate-rise animate-usp-glow mt-5 inline-block max-w-full rounded-2xl border border-accent/60 bg-gradient-to-br from-accent/20 via-accent/5 to-transparent px-6 py-4 sm:px-8"
+              className="animate-rise mt-[4.5rem] max-w-full"
               style={{ animationDelay: "1.6s" }}
             >
-              <p className="eyebrow flex items-center gap-2">
-                <Clock className="size-4" strokeWidth={2} /> Our promise · 100% confidential
-              </p>
               <p className="mt-2 flex flex-wrap items-center gap-x-[0.35em] text-xl font-semibold text-navy-foreground sm:text-2xl">
                 {["From", "consultation", "to", "a", "trusted", "report", "in"].map((w, i) => (
                   <span key={w} className="animate-word" style={{ animationDelay: `${1.9 + i * 0.15}s` }}>
@@ -405,39 +269,28 @@ function Home() {
                 className="animate-word relative mt-1 inline-block font-display text-5xl leading-none font-extrabold tracking-tight text-accent sm:text-6xl lg:text-[clamp(3rem,9vh,4.5rem)]"
                 style={{ animationDelay: "3s" }}
               >
-                3 weeks or less
-                <span
-                  aria-hidden
-                  className="animate-draw absolute -bottom-2 left-0 h-1 w-full origin-left rounded-full bg-accent"
-                  style={{ animationDelay: "3.6s", animationDuration: "1.1s" }}
-                />
+                <span className="animate-shimmer">Three weeks or less</span>
               </p>
-              <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-medium text-navy-foreground/90">
-                {["Consultation", "Investigation work steps", "Trusted report"].map((t, i) => (
-                  <li
-                    key={t}
-                    className="animate-rise flex items-center gap-2"
-                    style={{ animationDelay: `${3.9 + i * 0.3}s` }}
-                  >
-                    {i > 0 && <ArrowRight className="size-4 text-accent" />}
-                    <span className="flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1">
-                      <span className="font-display text-xs text-accent">{i + 1}</span>
-                      {t}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <p
+                className="animate-rise eyebrow mt-4 flex items-center gap-2 !text-navy-foreground"
+                style={{ animationDelay: "3.8s" }}
+              >
+                <Clock className="size-4" strokeWidth={2} /> Our promise · 100% confidential
+              </p>
             </div>
-            <div className="animate-rise mt-6 flex flex-wrap gap-3" style={{ animationDelay: "4.5s" }}>
-              <Button asChild variant="accent" size="xl" className="btn-shine">
-                <Link to="/contact">Request a Confidential Consultation</Link>
-              </Button>
-              <Button asChild variant="onDark" size="xl">
-                <Link to="/services">
-                  Explore Our Services <ArrowRight />
-                </Link>
-              </Button>
-            </div>
+          </div>
+          {/* buttons on the left and the logo tagline on the right share one row */}
+          <div className="container-td absolute inset-x-0 bottom-10 flex flex-wrap items-center justify-between gap-6">
+              <div className="animate-rise flex flex-wrap gap-3" style={{ animationDelay: "4.5s" }}>
+                <Button asChild variant="accent" size="xl">
+                  <Link to="/contact">Request a Confidential Consultation</Link>
+                </Button>
+                <Button asChild variant="onDark" size="xl">
+                  <Link to="/services">
+                    Explore Our Services <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
           </div>
         </div>
       </section>
@@ -461,15 +314,21 @@ function Home() {
       {/* About */}
       <section className="section-y">
         <div className="container-td">
-          <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          {/* Full-width intro: the strapline on one line, the paragraph on two */}
+          <div>
+            <p className="eyebrow">{aboutContent.eyebrow}</p>
+            <h2 className="mt-4 text-3xl leading-[1.12] sm:text-4xl lg:text-[2.7rem] xl:whitespace-nowrap">
+              {aboutContent.strapline}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Every assignment starts with listening. We take the time to understand your situation,
+              agree on what needs to be established, and then work methodically towards accurate,
+              usable answers.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
             <div>
-              <SectionHeading eyebrow={aboutContent.eyebrow} title={aboutContent.strapline} />
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Every assignment starts with listening. We take the time to understand your
-                situation, agree on what needs to be established, and then work methodically
-                towards accurate, usable answers.
-              </p>
-              <dl className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {pillars.map((p) => (
                   <div key={p.term} className="rule-accent">
                     <dt className="font-display text-base font-semibold text-foreground">
@@ -504,7 +363,7 @@ function Home() {
               </div>
             </div>
 
-            <div className="relative lg:pl-6 lg:pb-8">
+            <div className="relative lg:sticky lg:top-24 lg:pl-6 lg:pb-8">
               <div
                 aria-hidden
                 className="absolute inset-y-6 right-[-14px] left-10 hidden rounded-lg border-2 border-accent/50 lg:block"
@@ -571,37 +430,9 @@ function Home() {
 
       {/* Who we serve */}
       <ClientsSection />
-      <CaseExamplesSection />
       <TestimonialsSection />
 
       <ConfidentialityBanner />
-
-      {/* Areas we serve */}
-      <section className="border-y border-border bg-surface">
-        <div className="container-td py-14">
-          <p className="eyebrow">Private detective agency in Chennai</p>
-          <h2 className="mt-3 text-2xl sm:text-3xl">Investigation services across Chennai</h2>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {serviceAreas.map((a) => (
-              <li key={a}>
-                <Link
-                  to="/areas"
-                  className="inline-flex rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-                >
-                  {a}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            to="/matrimonial-investigation"
-            className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase hover:text-accent"
-          >
-            Matrimonial investigation in Chennai
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section-y">

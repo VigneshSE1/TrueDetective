@@ -9,6 +9,12 @@ export const site = {
   regions: ["Tamil Nadu"],
 };
 
+// Reply shown after someone sends the contact form. For an automatic reply inside
+// WhatsApp itself, paste this same text into WhatsApp Business > Business tools >
+// Greeting message / Away message (the website cannot send WhatsApp replies).
+export const autoReplyMessage =
+  "Thank you for reaching out to True Detective. Your inquiry is 100% confidential, and our team will be in touch shortly.";
+
 export const whatsappLink = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   "Hello TRUE DETECTIVE, I would like to discuss a confidential requirement.",
 )}`;
@@ -22,7 +28,7 @@ export const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
-  { label: "From Our Cases", to: "/", hash: "cases" },
+  { label: "From Our Cases", to: "/cases" },
   { label: "Testimonials", to: "/", hash: "testimonials" },
   { label: "Contact", to: "/contact" },
 ] as const;
@@ -463,7 +469,11 @@ export const caseExamples: CaseExample[] = [
     outcome:
       "Assignment completed successfully: the real age and the health concerns were verified and handed to the client before any decision was made.",
     image: "age-claim",
-    told: ["The groom's age was 34"],
+    told: [
+      "The groom's family, from a village in Thanjavur district, said he was 34 years old",
+      "He was being proposed as a match for the client's daughter",
+      "No other details about him had been independently checked",
+    ],
     found: ["His actual age was 46", "He has some medical problems"],
   },
   {
