@@ -7,9 +7,11 @@ import {
   SectionHeading,
   serviceStyles,
   serviceImages,
+  Slideshow,
 } from "@/components/site/Blocks";
 import { services, approachSteps } from "@/lib/site";
 import { getServicePage } from "@/lib/service-pages";
+import { serviceInfographics } from "@/lib/service-infographics";
 import { breadcrumbJsonLd, pageHead, serviceJsonLd, serviceSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services_/$slug")({
@@ -109,15 +111,21 @@ function ServiceDetail() {
               style={{ borderColor: `${from}88` }}
             />
             <div className="relative overflow-hidden rounded-lg shadow-elegant">
-              {image && (
-                <img
-                  src={image}
-                  alt={`${service.title} illustration`}
-                  width={1600}
-                  height={1200}
-                  className="animate-kenburns aspect-[4/3] w-full object-cover"
-                />
-              )}
+              <Slideshow
+                key={service.slug}
+                plain
+                interval={6000}
+                className="rounded-none shadow-none"
+                slides={[
+                  ...(image
+                    ? [{ src: image, alt: `${service.title} illustration`, caption: service.title }]
+                    : []),
+                  ...serviceInfographics(service.slug, service.title).map((g) => ({
+                    ...g,
+                    caption: g.alt,
+                  })),
+                ]}
+              />
               <div
                 aria-hidden
                 className="absolute inset-x-0 bottom-0 h-1.5"

@@ -1,12 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CtaRow, ConfidentialityBanner, SectionHeading } from "@/components/site/Blocks";
-import { serviceAreas, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { DistrictMap } from "@/components/site/DistrictMap";
 
 const title = "Areas We Serve in Chennai | Detective Agency | TRUE DETECTIVE";
 const description =
-  "Private detective agency in Chennai serving T. Nagar, Anna Nagar, Adyar, Velachery, Tambaram, OMR, Porur, Mylapore, Chromepet and Nungambakkam.";
+  "Private detective agency in Chennai taking confidential investigation assignments across Chennai and all districts of Tamil Nadu.";
 
 export const Route = createFileRoute("/areas")({
   head: () =>
@@ -43,38 +43,16 @@ function Areas() {
         <CtaRow onDark />
       </PageHero>
 
-      <section className="section-y">
-        <div className="container-td">
+      <section className="border-b border-border bg-surface">
+        <div className="container-td section-y">
           <SectionHeading
-            eyebrow="Across the city"
-            title="Detective and investigation services near you"
-            subtitle="Wherever you are in Chennai, you can start with a confidential conversation. Our team plans each assignment around the area where the work needs to happen."
+            eyebrow="Across the state"
+            title="Detective services across all districts of Tamil Nadu"
+            subtitle="Based in Chennai, we take confidential assignments across Tamil Nadu. Point to a district on the map or in the list to find it."
           />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceAreas.map((area) => (
-              <li key={area}>
-                <Link
-                  to="/contact"
-                  className="group flex h-full items-start gap-4 rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-elegant"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-navy text-accent ring-1 ring-accent/50">
-                    <MapPin className="size-5" strokeWidth={1.7} />
-                  </span>
-                  <span>
-                    <span className="block font-display text-lg font-semibold text-foreground">
-                      {area}
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                      Private detective and investigation services in {area}, Chennai.
-                    </span>
-                    <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-foreground group-hover:text-accent">
-                      Talk to us <ArrowRight className="size-3.5" />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12">
+            <DistrictMap />
+          </div>
         </div>
       </section>
 
