@@ -275,10 +275,13 @@ export function Slideshow({
   slides,
   className,
   interval = 4000,
+  plain = false,
 }: {
   slides: readonly Slide[];
   className?: string | undefined;
   interval?: number;
+  /** For pictures that contain text: no zoom and no caption strip covering them. */
+  plain?: boolean;
 }) {
   const [active, setActive] = useState(0);
 
@@ -299,10 +302,10 @@ export function Slideshow({
             key={slide.src}
             src={slide.src}
             alt={slide.alt}
-            loading={i === 0 ? "eager" : "lazy"}
+            loading="lazy"
             className={cn(
               "absolute inset-0 h-full w-full object-cover transition-opacity duration-200",
-              i === active ? "animate-kenburns opacity-100" : "opacity-0",
+              i === active ? cn("opacity-100", !plain && "animate-kenburns") : "opacity-0",
             )}
           />
         ))}
@@ -313,18 +316,26 @@ export function Slideshow({
             aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
             onClick={() => go(active + (dir === "prev" ? -1 : 1))}
             className={cn(
-              "absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/70 text-navy-foreground ring-1 ring-accent/50 backdrop-blur transition hover:scale-110 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-accent",
-              dir === "prev" ? "left-3" : "right-3",
+              "absolute top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full bg-navy/70 text-navy-foreground ring-1 ring-accent/50 backdrop-blur transition hover:scale-110 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-accent",
+              plain ? "size-8" : "size-10",
+              dir === "prev" ? (plain ? "left-1.5" : "left-3") : plain ? "right-1.5" : "right-3",
             )}
           >
             {dir === "prev" ? <ArrowLeft className="size-5" /> : <ArrowRight className="size-5" />}
           </button>
         ))}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent p-5 pt-10">
-          <p key={active} className="animate-rise text-sm font-medium text-navy-foreground">
-            {slides[active]?.caption}
-          </p>
-          <div className="mt-3 flex gap-1.5">
+        <div
+          className={cn(
+            "absolute inset-x-0 bottom-0",
+            plain ? "px-5 pb-2.5" : "bg-gradient-to-t from-navy/85 to-transparent p-5 pt-10",
+          )}
+        >
+          {!plain && (
+            <p key={active} className="animate-rise text-sm font-medium text-navy-foreground">
+              {slides[active]?.caption}
+            </p>
+          )}
+          <div className={cn("flex gap-1.5", !plain && "mt-3")}>
             {slides.map((slide, i) => (
               <button
                 key={slide.src}
@@ -407,7 +418,7 @@ export function ServicesGrid({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
             to="/services/$slug"
             params={{ slug: s.slug }}
             className={cn(
-              "group relative flex flex-col overflow-hidden bg-card transition-colors duration-500 hover:bg-navy hover:text-navy-foreground",
+              "group relative flex flex-col overflow-hidden bg-card",
               wide && "lg:col-span-3 lg:flex-row",
               shown ? "animate-rise" : "opacity-0",
             )}
@@ -464,10 +475,10 @@ export function ServicesGrid({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
                 className="mt-3 h-[3px] w-10 rounded-full transition-all duration-500 group-hover:w-24"
                 style={{ background: gradient }}
               />
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground group-hover:text-navy-foreground/75">
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {s.description}
               </p>
-              <p className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase transition-colors group-hover:text-accent">
+              <p className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase">
                 What we cover
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
               </p>

@@ -1,11 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, HeartCrack, HeartHandshake } from "lucide-react";
-import { PageHero, CtaRow, ConfidentialityBanner, SectionHeading } from "@/components/site/Blocks";
+import {
+  PageHero,
+  CtaRow,
+  ConfidentialityBanner,
+  SectionHeading,
+  Slideshow,
+  serviceImages,
+} from "@/components/site/Blocks";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { serviceInfographics } from "@/lib/service-infographics";
 
 const title = "Matrimonial Investigation Services in Chennai | TRUE DETECTIVE";
 const description =
-  "Matrimonial detective agency in Chennai: confidential pre-matrimonial verification before a marriage and discreet post-matrimonial investigation when something in a marriage does not add up.";
+  "Matrimonial detective agency in Chennai: confidential pre-matrimonial verification and discreet post-matrimonial investigation.";
 
 export const Route = createFileRoute("/matrimonial-investigation")({
   head: () =>
@@ -63,6 +71,22 @@ function Matrimonial() {
                 key={c.slug}
                 className="flex flex-col rounded-lg border border-border bg-card p-8 shadow-sm"
               >
+                <Slideshow
+                  plain
+                  interval={6000}
+                  className="mb-6"
+                  slides={[
+                    {
+                      src: serviceImages[c.slug] ?? "",
+                      alt: `${c.title} illustration`,
+                      caption: c.title,
+                    },
+                    ...serviceInfographics(c.slug, c.title.replace(" in Chennai", "")).map((g) => ({
+                      ...g,
+                      caption: g.alt,
+                    })),
+                  ]}
+                />
                 <span className="flex size-14 items-center justify-center rounded-2xl bg-navy text-accent ring-1 ring-accent/50">
                   <c.icon className="size-7" strokeWidth={1.6} />
                 </span>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navLinks, services, site } from "@/lib/site";
@@ -9,24 +9,12 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [mobileServices, setMobileServices] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 w-full border-b transition-colors duration-300",
-        scrolled
-          ? "border-border bg-background/92 backdrop-blur-md"
-          : "border-transparent bg-background",
-      )}
+      // Solid white at all times: the bar does not change colour while scrolling.
+      className="sticky top-0 z-50 w-full border-b border-border bg-background"
     >
       <div className="container-td flex h-16 items-center justify-between gap-6">
         <Link

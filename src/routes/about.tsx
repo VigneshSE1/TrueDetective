@@ -14,7 +14,7 @@ import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const title = "About Our Investigation Agency in Chennai | TRUE DETECTIVE";
 const description =
-  "Learn how TRUE DETECTIVE approaches private investigation and corporate intelligence - discreet enquiries, verification and fact-based reporting across Tamil Nadu.";
+  "How TRUE DETECTIVE works: discreet enquiries, verification and fact-based reporting for private and corporate investigations across Tamil Nadu.";
 
 export const Route = createFileRoute("/about")({
   head: () => pageHead({ title, description, path: "/about", jsonLd: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])] }),

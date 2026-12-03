@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Logo, Wordmark } from "@/components/site/Logo";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import { site, whatsappLink, legalDisclaimer } from "@/lib/site";
@@ -13,7 +14,6 @@ const footerLinks = [
   { label: "Areas We Serve", to: "/areas" },
   { label: "FAQs", to: "/faqs" },
   { label: "Privacy Policy", to: "/privacy" },
-  { label: "Terms & Conditions", to: "/terms" },
 ] as const;
 
 export function Footer() {
@@ -50,7 +50,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 transition-colors hover:text-accent"
           >
-            <MessageCircle className="size-4 shrink-0" /> WhatsApp
+            <WhatsAppIcon className="size-4 shrink-0" /> WhatsApp
           </a>
           <p className="flex items-center gap-2">
             <Phone className="size-4 shrink-0" /> {site.phoneDisplay}

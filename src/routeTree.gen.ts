@@ -16,6 +16,7 @@ import { Route as CasesRouteImport } from './routes/cases'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as MatrimonialInvestigationRouteImport } from './routes/matrimonial-investigation'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 
@@ -55,6 +56,11 @@ const MatrimonialInvestigationRoute =
     path: '/matrimonial-investigation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
+  '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
+  '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
+  '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/services_/$slug': typeof ServicesSlugRoute
 }
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
+    | '/privacy'
     | '/services'
     | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
+    | '/privacy'
     | '/services'
     | '/services/$slug'
   id:
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/matrimonial-investigation'
+    | '/privacy'
     | '/services'
     | '/services_/$slug'
   fileRoutesById: FileRoutesById
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   MatrimonialInvestigationRoute: typeof MatrimonialInvestigationRoute
+  PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
 }
@@ -199,6 +212,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MatrimonialInvestigationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   MatrimonialInvestigationRoute: MatrimonialInvestigationRoute,
+  PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   ServicesSlugRoute: ServicesSlugRoute,
 }

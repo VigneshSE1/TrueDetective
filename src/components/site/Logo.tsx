@@ -22,7 +22,7 @@ export function Logo({
 }) {
   return (
     <img
-      src={banner ? "/logo-banner.png" : nav ? "/logo-nav.jpg" : "/logo.png"}
+      src={banner ? "/logo-banner.webp" : nav ? "/logo-nav.jpg" : "/logo.png"}
       alt="True Detective logo"
       width={600}
       height={600}
@@ -60,7 +60,7 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
   if (!toss) {
     return (
       <img
-        src="/logo-banner.png"
+        src="/logo-banner.webp"
         alt=""
         aria-hidden
         width={600}
@@ -76,7 +76,7 @@ export function LogoWatermark({ className, toss = false }: { className?: string;
   return (
     <div aria-hidden className={cn("pointer-events-none relative aspect-square", className)}>
       <img
-        src="/logo-banner.png"
+        src="/logo-banner.webp"
         alt=""
         width={600}
         height={600}

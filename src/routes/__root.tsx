@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "TRUE DETECTIVE provides discreet private investigation, surveillance, verification and corporate intelligence services across Tamil Nadu.",
+          "Private detective agency in Chennai: discreet investigation, surveillance, verification and corporate intelligence across Tamil Nadu.",
       },
       { name: "keywords", content: siteKeywords },
       { name: "robots", content: "index, follow, max-image-preview:large" },

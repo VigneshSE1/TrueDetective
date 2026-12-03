@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Detective Services in Chennai: FAQs | TRUE DETECTIVE";
 const description =
-  "Answers to common questions about private detective services in Chennai: confidentiality, cost, how long investigations take, matrimonial and employee background checks, surveillance and more.";
+  "Answers about private detective services in Chennai: confidentiality, cost, timelines, matrimonial and employee background checks, and surveillance.";
 
 export const Route = createFileRoute("/faqs")({
   head: () =>

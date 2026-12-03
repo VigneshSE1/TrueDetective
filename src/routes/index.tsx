@@ -43,7 +43,7 @@ import { faqJsonLd, pageHead } from "@/lib/seo";
 
 const title = "Private Detective Agency in Chennai | Confidential Investigations";
 const description =
-  "TRUE DETECTIVE is a private detective agency in Chennai offering confidential pre and post-matrimonial investigation, employee background verification, corporate investigation, surveillance and missing person tracing.";
+  "Private detective agency in Chennai: confidential pre and post-matrimonial investigation, employee background checks, corporate investigation and surveillance.";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead({ title, description, path: "/", jsonLd: [faqJsonLd] }),
