@@ -25,8 +25,11 @@ function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
   const update =
-    (field: keyof typeof form) => (e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setForm((f) => ({ ...f, [field]: e.currentTarget.value }));
+    (field: keyof typeof form) => (e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      // Read the value now: currentTarget is null by the time the state updater runs.
+      const { value } = e.currentTarget;
+      setForm((f) => ({ ...f, [field]: value }));
+    };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
