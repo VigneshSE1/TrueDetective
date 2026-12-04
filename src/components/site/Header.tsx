@@ -16,16 +16,16 @@ export function Header() {
       // Solid white at all times: the bar does not change colour while scrolling.
       className="sticky top-0 z-50 w-full border-b border-border bg-background"
     >
-      <div className="container-td flex h-16 items-center justify-between gap-6">
+      <div className="container-td flex h-16 items-center justify-between gap-3 sm:gap-6">
         <Link
           to="/"
-          className="group flex items-center gap-3 leading-none"
+          className="group flex min-w-0 items-center gap-2 leading-none sm:gap-3"
           onClick={() => setOpen(false)}
         >
           <Logo nav className="size-14 sm:size-[3.75rem]" />
-          <span className="flex flex-col">
-            <Wordmark className="text-base sm:text-lg" />
-            <span className="mt-1 whitespace-nowrap text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="flex min-w-0 flex-col">
+            <Wordmark className="whitespace-nowrap text-base max-[379px]:text-xs sm:text-lg" />
+            <span className="mt-1 text-[0.5rem] leading-snug max-[379px]:hidden uppercase tracking-[0.1em] text-muted-foreground sm:text-[0.55rem] sm:whitespace-nowrap sm:tracking-[0.14em]">
               {site.descriptor}
             </span>
           </span>
@@ -105,7 +105,7 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground xl:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border text-foreground xl:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>

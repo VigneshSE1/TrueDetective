@@ -13,7 +13,7 @@ export const site = {
 // WhatsApp itself, paste this same text into WhatsApp Business > Business tools >
 // Greeting message / Away message (the website cannot send WhatsApp replies).
 export const autoReplyMessage =
-  "Thank you for reaching out to True Detective. Your inquiry is 100% confidential, and our team will be in touch shortly.";
+  "Thank you for trusting True Detective. Please send the WhatsApp message that has opened, and our team will contact you confidentially.";
 
 export const whatsappLink = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   "Hello TRUE DETECTIVE, I would like to discuss a confidential requirement.",

@@ -17,13 +17,16 @@ function whatsappFor(topic: string) {
 /**
  * "Quick help" widget, bottom-right. A round button toggles a small card:
  * step 1 asks what the visitor needs, step 2 offers Call or WhatsApp for that
- * topic. Opens once by itself a few seconds after the first visit of a session.
+ * topic. Opens once by itself a few seconds after the first visit of a session
+ * (not on phones).
  */
 export function ServicePopup() {
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<string | null>(null);
 
   useEffect(() => {
+    // On phones the card would cover the whole screen, so it only opens on tap there.
+    if (window.matchMedia("(max-width: 639px)").matches) return;
     try {
       if (sessionStorage.getItem(SEEN_KEY)) return;
     } catch {

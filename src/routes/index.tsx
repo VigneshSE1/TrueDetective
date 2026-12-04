@@ -224,7 +224,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-navy text-navy-foreground">
+      <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-navy text-navy-foreground">
         <div className="absolute top-1/2 right-[4%] -z-10 hidden -translate-y-1/2 lg:block">
           <LogoWatermark toss className="size-[30rem]" />
         </div>
@@ -232,22 +232,22 @@ function Home() {
         <div className="absolute right-[4%] bottom-[3.25rem] hidden w-[30rem] justify-center lg:flex">
           <LogoTagline delay={1.4} />
         </div>
-        <div className="container-td w-full pt-8 pb-36">
+        <div className="container-td w-full pt-8 pb-8 lg:pb-36">
           <div className="max-w-3xl">
             <Wordmark
               className="animate-rise block text-2xl sm:text-3xl lg:text-4xl"
-              style={{ animationDelay: "0.1s" }}
+              style={{ animationDelay: "0s" }}
               onDark
             />
-            <p className="eyebrow animate-rise mt-3" style={{ animationDelay: "0.5s" }}>Private Investigation &amp; Corporate Intelligence</p>
-            <h1 className="mt-4 text-4xl leading-[1.06] sm:text-5xl lg:text-[clamp(2.6rem,6.4vh,3.6rem)]">
+            <p className="eyebrow animate-rise mt-3" style={{ animationDelay: "0.1s" }}>Private Investigation &amp; Corporate Intelligence</p>
+            <h1 className="mt-4 text-[2rem] leading-[1.1] sm:text-5xl sm:leading-[1.06] lg:text-[clamp(2.6rem,6.4vh,3.6rem)]">
               {["When", "Facts", "Matter,", "We", "Investigate."].map((word, i) => (
                 <Fragment key={word}>
                   {/* "Investigate." always starts the second line */}
                   {word === "Investigate." && <br />}
                   <span
                     className={`animate-word mr-[0.28em] ${word === "Investigate." ? "text-accent" : ""}`}
-                    style={{ animationDelay: `${0.8 + i * 0.16}s` }}
+                    style={{ animationDelay: `${0.15 + i * 0.08}s` }}
                   >
                     {word}
                   </span>
@@ -255,34 +255,34 @@ function Home() {
               ))}
             </h1>
             <div
-              className="animate-rise mt-[4.5rem] max-w-full"
-              style={{ animationDelay: "1.6s" }}
+              className="animate-rise mt-8 max-w-full lg:mt-[4.5rem]"
+              style={{ animationDelay: "0.4s" }}
             >
-              <p className="mt-2 flex flex-wrap items-center gap-x-[0.35em] text-xl font-semibold text-navy-foreground sm:text-2xl">
+              <p className="mt-2 flex flex-wrap items-center gap-x-[0.35em] text-base font-semibold text-navy-foreground sm:text-2xl">
                 {["From", "consultation", "to", "a", "trusted", "report", "in"].map((w, i) => (
-                  <span key={w} className="animate-word" style={{ animationDelay: `${1.9 + i * 0.15}s` }}>
+                  <span key={w} className="animate-word" style={{ animationDelay: `${0.45 + i * 0.05}s` }}>
                     {w}
                   </span>
                 ))}
               </p>
               <p
-                className="animate-word relative mt-1 inline-block font-display text-5xl leading-none font-extrabold tracking-tight text-accent sm:text-6xl lg:text-[clamp(3rem,9vh,4.5rem)]"
-                style={{ animationDelay: "3s" }}
+                className="animate-word relative mt-1 inline-block font-display text-[clamp(1.75rem,8.6vw,3rem)] leading-none font-extrabold tracking-tight text-accent sm:text-6xl lg:text-[clamp(3rem,9vh,4.5rem)]"
+                style={{ animationDelay: "0.8s" }}
               >
                 <span className="animate-shimmer">Three weeks or less</span>
               </p>
               <p
                 className="animate-rise eyebrow mt-4 flex items-center gap-2 !text-navy-foreground"
-                style={{ animationDelay: "3.8s" }}
+                style={{ animationDelay: "1s" }}
               >
                 <Clock className="size-4" strokeWidth={2} /> Our promise · 100% confidential
               </p>
             </div>
           </div>
           {/* buttons on the left and the logo tagline on the right share one row */}
-          <div className="container-td absolute inset-x-0 bottom-10 flex flex-wrap items-center justify-between gap-6">
-              <div className="animate-rise flex flex-wrap gap-3" style={{ animationDelay: "4.5s" }}>
-                <Button asChild variant="accent" size="xl">
+          <div className="container-td mt-8 flex w-full flex-wrap items-center justify-between gap-6 pb-24 max-lg:!px-0 lg:mt-0 lg:absolute lg:inset-x-0 lg:bottom-10 lg:pb-0">
+              <div className="animate-rise flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap" style={{ animationDelay: "0.5s" }}>
+                <Button asChild variant="accent" size="xl" className="max-sm:h-auto max-sm:min-h-12 max-sm:whitespace-normal max-sm:px-4 max-sm:py-3 max-sm:text-center">
                   <Link to="/contact">Request a Confidential Consultation</Link>
                 </Button>
                 <Button asChild variant="onDark" size="xl">
@@ -301,7 +301,7 @@ function Home() {
           {trust.map((t) => (
             <div
               key={t.title}
-              className="border-border px-1 py-10 sm:px-6 lg:border-l lg:first:border-l-0 lg:first:pl-0"
+              className="border-border px-1 py-6 sm:px-6 sm:py-10 lg:border-l lg:first:border-l-0 lg:first:pl-0"
             >
               <t.icon className="size-5 text-accent" />
               <h3 className="mt-5 text-base font-semibold">{t.title}</h3>
