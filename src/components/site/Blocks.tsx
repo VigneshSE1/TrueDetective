@@ -14,6 +14,10 @@ import {
   Fingerprint,
   Network,
   Scale,
+  ScanSearch,
+  Globe,
+  Landmark,
+  ShieldAlert,
   type LucideIcon,
 } from "lucide-react";
 import { aboutGallery, services } from "@/lib/site";
@@ -31,6 +35,10 @@ import caseBoardImage from "@/assets/about/slide-8.svg";
 import insuranceImage from "@/assets/about/slide-10.svg";
 import undercoverImage from "@/assets/about/slide-11.svg";
 import litigationImage from "@/assets/about/slide-12.svg";
+import hiddenDeviceImage from "@/assets/services/hidden-device-detection-hero.svg";
+import onlineResearchImage from "@/assets/services/online-research-digital-presence-hero.svg";
+import debtLoanImage from "@/assets/services/debt-loan-exposure-verification-hero.svg";
+import moneyFraudImage from "@/assets/services/money-fraud-unpaid-loan-tracing-hero.svg";
 
 const galleryImages: Record<(typeof aboutGallery)[number]["image"], string> = {
   matrimonial: matrimonialImage,
@@ -55,6 +63,10 @@ export const serviceImages: Record<string, string> = {
   "fingerprint-handwriting-analysis": documentsImage,
   "corporate-intelligence": corporateIntelligenceImage,
   "litigation-support-fact-finding": litigationImage,
+  "hidden-device-detection": hiddenDeviceImage,
+  "online-research-digital-presence": onlineResearchImage,
+  "debt-loan-exposure-verification": debtLoanImage,
+  "money-fraud-unpaid-loan-tracing": moneyFraudImage,
 };
 
 // True once the element has scrolled into view (stays true afterwards).
@@ -390,6 +402,10 @@ export const serviceStyles: Record<string, { icon: LucideIcon; from: string; to:
   fingerprint: { icon: Fingerprint, from: "#fbbf24", to: "#d97706" },
   network: { icon: Network, from: "#22d3ee", to: "#2563eb" },
   legal: { icon: Scale, from: "#facc15", to: "#b45309" },
+  sweep: { icon: ScanSearch, from: "#f43f5e", to: "#9f1239" },
+  digital: { icon: Globe, from: "#38bdf8", to: "#0369a1" },
+  credit: { icon: Landmark, from: "#a3e635", to: "#4d7c0f" },
+  fraud: { icon: ShieldAlert, from: "#f97316", to: "#b91c1c" },
 };
 
 // Service cards: an illustration on top, a glowing gradient icon tile in the

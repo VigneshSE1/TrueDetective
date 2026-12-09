@@ -79,6 +79,26 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
     description:
       "Litigation support and fact-finding in Chennai for clients and lawyers: evidence gathering, background of parties and case-ready findings.",
   },
+  "hidden-device-detection": {
+    title: "Hidden Camera & Bug Detection | TRUE DETECTIVE",
+    description:
+      "Hidden camera and listening device detection: inspection of offices, homes and vehicles for concealed cameras, bugs and trackers.",
+  },
+  "online-research-digital-presence": {
+    title: "Online Background Research | TRUE DETECTIVE",
+    description:
+      "Online background research: public profiles, news and records on a person or company, checked against what you have been told.",
+  },
+  "debt-loan-exposure-verification": {
+    title: "Debt & Loan Verification | TRUE DETECTIVE",
+    description:
+      "Debt and loan verification: lawful checks on a person's or business's borrowing, charges and unpaid dues before you lend or deal.",
+  },
+  "money-fraud-unpaid-loan-tracing": {
+    title: "Financial Fraud & Loan Default Investigation | TRUE DETECTIVE",
+    description:
+      "Financial fraud and unpaid loan investigation: tracing the person, the money trail and assets, within the law, for you and your lawyer.",
+  },
 };
 
 type JsonLd = Record<string, unknown>;

@@ -104,6 +104,34 @@ export const services = [
     description:
       "Investigation and fact-finding support for clients and legal professionals dealing with disputes and litigation.",
   },
+  {
+    title: "Hidden Device & Eavesdropping Detection",
+    slug: "hidden-device-detection",
+    icon: "sweep",
+    description:
+      "Inspection of rooms, offices and vehicles for concealed cameras, listening devices and trackers, with a written account of what was found.",
+  },
+  {
+    title: "Online Research & Digital Presence Review",
+    slug: "online-research-digital-presence",
+    icon: "digital",
+    description:
+      "Structured research on publicly available online information to build a clear picture of a person's or company's digital presence.",
+  },
+  {
+    title: "Debt & Loan Exposure Verification",
+    slug: "debt-loan-exposure-verification",
+    icon: "credit",
+    description:
+      "Lawful checks on the borrowing, charges and unpaid dues of a person or business, so you know what they owe before you lend, buy or partner.",
+  },
+  {
+    title: "Money Fraud & Unpaid Loan Tracing",
+    slug: "money-fraud-unpaid-loan-tracing",
+    icon: "fraud",
+    description:
+      "Fact-finding where money has been lost to deception or a borrower has stopped paying: tracing the person, the trail and the assets, within the law.",
+  },
 ];
 
 export const approachSteps = [
