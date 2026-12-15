@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { DistrictMap } from "@/components/site/DistrictMap";
 
-const title = "Areas We Serve in Chennai | Detective Agency | TRUE DETECTIVE";
+const title = "Private Investigator in Tamil Nadu | TRUE DETECTIVE";
 const description =
-  "Private detective agency in Chennai taking confidential investigation assignments across Chennai and all districts of Tamil Nadu.";
+  "Private detective agency based in Chennai, serving Coimbatore, Madurai and all 38 districts of Tamil Nadu. Find your district for local details.";
 
 export const Route = createFileRoute("/areas")({
   head: () =>
@@ -37,8 +37,8 @@ function Areas() {
     <>
       <PageHero
         eyebrow="Service Areas"
-        title="Areas We Serve in Chennai"
-        description="A private detective agency based in Kolathur, taking confidential assignments across Chennai and Tamil Nadu."
+        title="Private Investigator in Tamil Nadu: Areas We Serve"
+        description="A private detective agency based in Kolathur, Chennai, serving clients in Coimbatore, Madurai and every district of Tamil Nadu."
       >
         <CtaRow onDark />
       </PageHero>
@@ -47,8 +47,8 @@ function Areas() {
         <div className="container-td section-y">
           <SectionHeading
             eyebrow="Across the state"
-            title="Detective services across all districts of Tamil Nadu"
-            subtitle="Based in Chennai, we take confidential assignments across Tamil Nadu. Point to a district on the map or in the list to find it."
+            title="Private investigator services across all 38 districts of Tamil Nadu"
+            subtitle="Based in Chennai, we take confidential assignments across Tamil Nadu. Select a district on the map or in the list to see local details."
           />
           <div className="mt-12">
             <DistrictMap />

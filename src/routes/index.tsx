@@ -386,7 +386,7 @@ function Home() {
         <div className="container-td section-y">
           <SectionHeading
             eyebrow="Services"
-            title="Our Investigation Services"
+            title="Private Detective Services in Chennai"
             subtitle="Professional investigation and intelligence solutions for personal, legal and corporate requirements."
           />
           <div className="mt-14">

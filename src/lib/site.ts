@@ -29,6 +29,7 @@ export const navLinks = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "From Our Cases", to: "/cases" },
+  { label: "Blog", to: "/blog" },
   { label: "Testimonials", to: "/", hash: "testimonials" },
   { label: "Contact", to: "/contact" },
 ] as const;

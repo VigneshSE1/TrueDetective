@@ -14,11 +14,17 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AreasRouteImport } from './routes/areas'
 import { Route as CasesRouteImport } from './routes/cases'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DetectiveAgencyCoimbatoreRouteImport } from './routes/detective-agency-coimbatore'
+import { Route as DetectiveAgencyMaduraiRouteImport } from './routes/detective-agency-madurai'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as MatrimonialInvestigationRouteImport } from './routes/matrimonial-investigation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AreasDistrictRouteImport } from './routes/areas_.$district'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
+import { Route as TaSlugRouteImport } from './routes/ta.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +51,17 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DetectiveAgencyCoimbatoreRoute =
+  DetectiveAgencyCoimbatoreRouteImport.update({
+    id: '/detective-agency-coimbatore',
+    path: '/detective-agency-coimbatore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DetectiveAgencyMaduraiRoute = DetectiveAgencyMaduraiRouteImport.update({
+  id: '/detective-agency-madurai',
+  path: '/detective-agency-madurai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
@@ -66,9 +83,29 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasDistrictRoute = AreasDistrictRouteImport.update({
+  id: '/areas_/$district',
+  path: '/areas/$district',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services_/$slug',
   path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaSlugRoute = TaSlugRouteImport.update({
+  id: '/ta/$slug',
+  path: '/ta/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -78,11 +115,17 @@ export interface FileRoutesByFullPath {
   '/areas': typeof AreasRoute
   '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
+  '/detective-agency-coimbatore': typeof DetectiveAgencyCoimbatoreRoute
+  '/detective-agency-madurai': typeof DetectiveAgencyMaduraiRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/areas/$district': typeof AreasDistrictRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/ta/$slug': typeof TaSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,11 +133,17 @@ export interface FileRoutesByTo {
   '/areas': typeof AreasRoute
   '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
+  '/detective-agency-coimbatore': typeof DetectiveAgencyCoimbatoreRoute
+  '/detective-agency-madurai': typeof DetectiveAgencyMaduraiRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/areas/$district': typeof AreasDistrictRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/ta/$slug': typeof TaSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,11 +152,17 @@ export interface FileRoutesById {
   '/areas': typeof AreasRoute
   '/cases': typeof CasesRoute
   '/contact': typeof ContactRoute
+  '/detective-agency-coimbatore': typeof DetectiveAgencyCoimbatoreRoute
+  '/detective-agency-madurai': typeof DetectiveAgencyMaduraiRoute
   '/faqs': typeof FaqsRoute
   '/matrimonial-investigation': typeof MatrimonialInvestigationRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/areas_/$district': typeof AreasDistrictRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/services_/$slug': typeof ServicesSlugRoute
+  '/ta/$slug': typeof TaSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,11 +172,17 @@ export interface FileRouteTypes {
     | '/areas'
     | '/cases'
     | '/contact'
+    | '/detective-agency-coimbatore'
+    | '/detective-agency-madurai'
     | '/faqs'
     | '/matrimonial-investigation'
     | '/privacy'
     | '/services'
+    | '/areas/$district'
+    | '/blog/$slug'
     | '/services/$slug'
+    | '/ta/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,11 +190,17 @@ export interface FileRouteTypes {
     | '/areas'
     | '/cases'
     | '/contact'
+    | '/detective-agency-coimbatore'
+    | '/detective-agency-madurai'
     | '/faqs'
     | '/matrimonial-investigation'
     | '/privacy'
     | '/services'
+    | '/areas/$district'
+    | '/blog/$slug'
     | '/services/$slug'
+    | '/ta/$slug'
+    | '/blog'
   id:
     | '__root__'
     | '/'
@@ -141,11 +208,17 @@ export interface FileRouteTypes {
     | '/areas'
     | '/cases'
     | '/contact'
+    | '/detective-agency-coimbatore'
+    | '/detective-agency-madurai'
     | '/faqs'
     | '/matrimonial-investigation'
     | '/privacy'
     | '/services'
+    | '/areas_/$district'
+    | '/blog/$slug'
     | '/services_/$slug'
+    | '/ta/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,11 +227,17 @@ export interface RootRouteChildren {
   AreasRoute: typeof AreasRoute
   CasesRoute: typeof CasesRoute
   ContactRoute: typeof ContactRoute
+  DetectiveAgencyCoimbatoreRoute: typeof DetectiveAgencyCoimbatoreRoute
+  DetectiveAgencyMaduraiRoute: typeof DetectiveAgencyMaduraiRoute
   FaqsRoute: typeof FaqsRoute
   MatrimonialInvestigationRoute: typeof MatrimonialInvestigationRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  AreasDistrictRoute: typeof AreasDistrictRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  TaSlugRoute: typeof TaSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -198,6 +277,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/detective-agency-coimbatore': {
+      id: '/detective-agency-coimbatore'
+      path: '/detective-agency-coimbatore'
+      fullPath: '/detective-agency-coimbatore'
+      preLoaderRoute: typeof DetectiveAgencyCoimbatoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/detective-agency-madurai': {
+      id: '/detective-agency-madurai'
+      path: '/detective-agency-madurai'
+      fullPath: '/detective-agency-madurai'
+      preLoaderRoute: typeof DetectiveAgencyMaduraiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faqs': {
       id: '/faqs'
       path: '/faqs'
@@ -226,11 +319,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas_/$district': {
+      id: '/areas_/$district'
+      path: '/areas/$district'
+      fullPath: '/areas/$district'
+      preLoaderRoute: typeof AreasDistrictRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/$slug': {
       id: '/services_/$slug'
       path: '/services/$slug'
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ta/$slug': {
+      id: '/ta/$slug'
+      path: '/ta/$slug'
+      fullPath: '/ta/$slug'
+      preLoaderRoute: typeof TaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -242,11 +363,17 @@ const rootRouteChildren: RootRouteChildren = {
   AreasRoute: AreasRoute,
   CasesRoute: CasesRoute,
   ContactRoute: ContactRoute,
+  DetectiveAgencyCoimbatoreRoute: DetectiveAgencyCoimbatoreRoute,
+  DetectiveAgencyMaduraiRoute: DetectiveAgencyMaduraiRoute,
   FaqsRoute: FaqsRoute,
   MatrimonialInvestigationRoute: MatrimonialInvestigationRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  AreasDistrictRoute: AreasDistrictRoute,
+  BlogSlugRoute: BlogSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  TaSlugRoute: TaSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

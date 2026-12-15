@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { tnDistricts, tnViewBox } from "@/lib/tn-districts";
+import { districtPath } from "@/lib/locations";
 import { cn } from "@/lib/utils";
 
 const HQ = "Chennai";
@@ -16,6 +18,7 @@ const INTRO_END = northToSouth.length * INTRO_STEP + 0.8;
  * then a highlight tours the state until the visitor points at a district.
  */
 export function DistrictMap() {
+  const navigate = useNavigate();
   const [hovered, setHovered] = useState<string | null>(null);
   const [tour, setTour] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -75,6 +78,7 @@ export function DistrictMap() {
               d={d.d}
               onMouseEnter={() => setActive(d.name)}
               onMouseLeave={() => setActive(null)}
+              onClick={() => navigate({ to: districtPath(d.name) as "/" })}
               className={cn(
                 "cursor-pointer stroke-navy transition-[fill] duration-500",
                 active === d.name || d.name === HQ ? "fill-accent" : "fill-accent/20",
@@ -141,14 +145,15 @@ export function DistrictMap() {
         <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
           {tnDistricts.map((d) => (
             <li key={d.name}>
-              <button
-                type="button"
+              <Link
+                // Paths come from districtPath(); the cast only satisfies the router's types.
+                to={districtPath(d.name) as "/"}
                 onMouseEnter={() => setActive(d.name)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(d.name)}
                 onBlur={() => setActive(null)}
                 className={cn(
-                  "w-full rounded-md border px-3 py-2 text-left text-sm font-medium transition-all duration-300",
+                  "block w-full rounded-md border px-3 py-2 text-left text-sm font-medium transition-all duration-300",
                   active === d.name
                     ? "scale-105 border-accent bg-accent text-accent-foreground shadow-elegant"
                     : "border-border bg-card text-foreground",
@@ -156,7 +161,7 @@ export function DistrictMap() {
               >
                 {d.name}
                 {d.name === HQ && <span className="ml-1 text-xs opacity-70">(our base)</span>}
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
