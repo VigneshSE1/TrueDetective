@@ -11,7 +11,7 @@ import {
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { serviceInfographics } from "@/lib/service-infographics";
 
-const title = "Matrimonial Investigation Services in Chennai | TRUE DETECTIVE";
+const title = "Matrimonial Detective Agency in Chennai | TRUE DETECTIVE";
 const description =
   "Matrimonial detective agency in Chennai: confidential pre-matrimonial verification and discreet post-matrimonial investigation.";
 
@@ -53,7 +53,7 @@ function Matrimonial() {
     <>
       <PageHero
         eyebrow="Matrimonial Investigation"
-        title="Matrimonial Investigation Services in Chennai"
+        title="Matrimonial Detective Agency in Chennai"
         description="A matrimonial detective agency for families who want to decide on facts, before a marriage and after it."
       >
         <CtaRow onDark />
@@ -63,7 +63,7 @@ function Matrimonial() {
         <div className="container-td">
           <SectionHeading
             eyebrow="Two ways we help"
-            title="Verify before the wedding, or find clarity after it"
+            title="Pre- and post-matrimonial investigation: before the wedding or after it"
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {cards.map((c) => (

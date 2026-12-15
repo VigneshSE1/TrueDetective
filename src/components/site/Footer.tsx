@@ -12,6 +12,9 @@ const footerLinks = [
   { label: "Contact", to: "/contact" },
   { label: "Matrimonial Investigation", to: "/matrimonial-investigation" },
   { label: "Areas We Serve", to: "/areas" },
+  { label: "Detective in Coimbatore", to: "/detective-agency-coimbatore" },
+  { label: "Detective in Madurai", to: "/detective-agency-madurai" },
+  { label: "Blog", to: "/blog" },
   { label: "FAQs", to: "/faqs" },
   { label: "Privacy Policy", to: "/privacy" },
 ] as const;

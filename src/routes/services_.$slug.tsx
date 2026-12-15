@@ -11,6 +11,7 @@ import {
 } from "@/components/site/Blocks";
 import { services, approachSteps } from "@/lib/site";
 import { getServicePage } from "@/lib/service-pages";
+import { tamilPageForEnglish } from "@/lib/tamil-pages";
 import { serviceInfographics } from "@/lib/service-infographics";
 import { breadcrumbJsonLd, pageHead, serviceJsonLd, serviceSeo } from "@/lib/seo";
 
@@ -30,10 +31,18 @@ export const Route = createFileRoute("/services_/$slug")({
     if (!loaderData) return pageHead({ title, description, path: "/services" });
     const { service } = loaderData;
     const path = `/services/${service.slug}`;
+    const ta = tamilPageForEnglish(service.slug);
     return pageHead({
       title,
       description,
       path,
+      alternates: ta
+        ? [
+            { hreflang: "en-IN", path },
+            { hreflang: "ta-IN", path: `/ta/${ta.slug}` },
+            { hreflang: "x-default", path },
+          ]
+        : [],
       jsonLd: [
         serviceJsonLd(service),
         breadcrumbJsonLd([
@@ -71,7 +80,9 @@ function ServiceDetail() {
   const image = serviceImages[service.slug];
   const others = services.filter((s) => s.slug !== service.slug);
   // Heading matches the search title, e.g. "Pre-Matrimonial Investigation in Chennai"
-  const seoTitle = serviceSeo[service.slug]?.title.split(" | ")[0] ?? service.title;
+  const seoTitle =
+    serviceSeo[service.slug]?.h1 ?? serviceSeo[service.slug]?.title.split(" | ")[0] ?? service.title;
+  const tamil = tamilPageForEnglish(service.slug);
 
   return (
     <>
@@ -100,8 +111,28 @@ function ServiceDetail() {
               ))}
               <p>
                 TRUE DETECTIVE provides {service.title.toLowerCase()} from our office in Kolathur,
-                Chennai, and takes assignments across Chennai and Tamil Nadu.
+                Chennai, and takes assignments across Chennai and Tamil Nadu. We also serve clients in{" "}
+                <Link to="/detective-agency-coimbatore" className="font-medium text-accent underline underline-offset-2">
+                  Coimbatore
+                </Link>{" "}
+                and{" "}
+                <Link to="/detective-agency-madurai" className="font-medium text-accent underline underline-offset-2">
+                  Madurai
+                </Link>{" "}
+                from our Chennai office.
               </p>
+              {tamil && (
+                <p lang="ta">
+                  <Link
+                    to="/ta/$slug"
+                    params={{ slug: tamil.slug }}
+                    hrefLang="ta-IN"
+                    className="font-medium text-accent underline underline-offset-2"
+                  >
+                    தமிழில் படிக்க
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
           <div className="relative lg:pr-5 lg:pb-5">
@@ -139,7 +170,7 @@ function ServiceDetail() {
       {/* What we cover */}
       <section className="border-y border-border bg-surface">
         <div className="container-td section-y">
-          <SectionHeading animate eyebrow="What We Cover" title={`What is included in ${service.title}`} />
+          <SectionHeading animate eyebrow="What We Cover" title={serviceSeo[service.slug]?.scopeH2 ?? `What is included in ${service.title}`} />
           <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
             {page.covers.map((c) => (
               <article key={c.title} className="bg-card p-7">

@@ -28,39 +28,56 @@ export const siteKeywords = [
 ].join(", ");
 
 // Search-focused title and description for each service page, by slug.
-export const serviceSeo: Record<string, { title: string; description: string }> = {
+// `h1` is the on-page heading when it should differ from the (shorter) search title.
+export const serviceSeo: Record<
+  string,
+  { title: string; description: string; h1?: string; scopeH2?: string }
+> = {
   "pre-matrimonial-verification": {
-    title: "Pre-Matrimonial Investigation in Chennai | TRUE DETECTIVE",
+    title: "Pre-Matrimonial Investigation | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our pre-matrimonial investigation in Chennai includes",
+    h1: "Pre-Matrimonial Investigation in Chennai, Coimbatore & Madurai",
     description:
-      "Confidential pre-matrimonial investigation in Chennai: we verify age, education, job, income, family background and character before you decide.",
+      "Confidential pre-matrimonial investigation from Chennai, serving Coimbatore and Madurai: we verify age, education, job, income and family background.",
   },
   "post-marriage-investigation": {
-    title: "Post-Matrimonial Investigation in Chennai | TRUE DETECTIVE",
+    title: "Post-Matrimonial Investigation | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our post-matrimonial investigation includes",
+    h1: "Post-Matrimonial Investigation in Chennai, Coimbatore & Madurai",
     description:
-      "Discreet post-matrimonial investigation in Chennai: lawful fact-finding and surveillance on a spouse's conduct or undisclosed facts, with a confidential report.",
+      "Discreet post-matrimonial investigation from Chennai, serving Coimbatore and Madurai: lawful fact-finding on a spouse's conduct, with a confidential report.",
   },
   "employment-verification": {
-    title: "Employee Background Verification in Chennai | TRUE DETECTIVE",
+    title: "Employee Background Check | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our employee background verification in Chennai includes",
+    h1: "Employee Background Verification in Chennai, Coimbatore & Madurai",
     description:
-      "Employee background verification in Chennai: identity, address, education, past employment, references and litigation checks for new and existing staff.",
+      "Employee background verification from Chennai, serving Coimbatore and Madurai: identity, address, education, past jobs, references and litigation checks.",
   },
   "corporate-intelligence": {
-    title: "Corporate Investigation Services in Chennai | TRUE DETECTIVE",
+    title: "Corporate Investigation | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our corporate investigation services in Chennai include",
+    h1: "Corporate Investigation Services in Chennai, Coimbatore & Madurai",
     description:
-      "Corporate investigation services in Chennai: due diligence, fraud and misconduct enquiries, vendor checks, asset verification and brand protection.",
+      "Corporate investigation from Chennai, serving Coimbatore and Madurai: due diligence, fraud and misconduct enquiries, vendor checks and asset verification.",
   },
   "missing-person-tracing": {
-    title: "Missing-Person Investigation Services in Chennai | TRUE DETECTIVE",
+    title: "Missing Person Investigation | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our missing person investigation in Chennai includes",
+    h1: "Missing-Person Investigation in Chennai, Coimbatore & Madurai",
     description:
-      "Missing-person investigation in Chennai: lawful, structured tracing of missing and lost-contact individuals, working alongside your family and the police.",
+      "Missing-person investigation from Chennai, serving Coimbatore and Madurai: lawful, structured tracing of missing and lost-contact people, with the police.",
   },
   surveillance: {
-    title: "Surveillance Services in Chennai | TRUE DETECTIVE",
+    title: "Surveillance Services | Chennai, Coimbatore, Madurai",
+    scopeH2: "What our surveillance services in Chennai include",
+    h1: "Surveillance Services in Chennai, Coimbatore & Madurai",
     description:
-      "Professional, lawful surveillance services in Chennai with documented findings, handled discreetly for individuals, families and businesses.",
+      "Lawful surveillance services from Chennai, serving Coimbatore and Madurai, with documented findings handled discreetly for individuals, families and businesses.",
   },
   "insurance-claim-investigation": {
     title: "Insurance Claim Investigation in Chennai | TRUE DETECTIVE",
+    scopeH2: "What our insurance claim investigation in Chennai includes",
     description:
       "Independent insurance claim investigation in Chennai: accident circumstances, site visits, witness enquiries and document verification.",
   },
@@ -80,7 +97,8 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
       "Litigation support and fact-finding in Chennai for clients and lawyers: evidence gathering, background of parties and case-ready findings.",
   },
   "hidden-device-detection": {
-    title: "Hidden Camera & Bug Detection | TRUE DETECTIVE",
+    title: "Hidden Camera & Bug Detection in Chennai | TRUE DETECTIVE",
+    scopeH2: "What our hidden camera detection in Chennai includes",
     description:
       "Hidden camera and listening device detection: inspection of offices, homes and vehicles for concealed cameras, bugs and trackers.",
   },
@@ -95,7 +113,8 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
       "Debt and loan verification: lawful checks on a person's or business's borrowing, charges and unpaid dues before you lend or deal.",
   },
   "money-fraud-unpaid-loan-tracing": {
-    title: "Financial Fraud & Loan Default Investigation | TRUE DETECTIVE",
+    title: "Financial Fraud Investigation in Tamil Nadu | TRUE DETECTIVE",
+    scopeH2: "What our financial fraud investigation in Tamil Nadu includes",
     description:
       "Financial fraud and unpaid loan investigation: tracing the person, the money trail and assets, within the law, for you and your lawyer.",
   },
@@ -109,11 +128,16 @@ export function pageHead({
   description,
   path,
   jsonLd = [],
+  alternates = [],
+  ogType = "website",
 }: {
   title: string;
   description: string;
   path: string;
   jsonLd?: JsonLd[];
+  /** Language versions of this page (hreflang). Include the page itself. */
+  alternates?: { hreflang: string; path: string }[];
+  ogType?: "website" | "article";
 }) {
   const url = `${siteUrl}${path}`;
   return {
@@ -123,12 +147,19 @@ export function pageHead({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: ogType },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      ...alternates.map((a) => ({
+        rel: "alternate",
+        hrefLang: a.hreflang,
+        href: `${siteUrl}${a.path}`,
+      })),
+    ],
     scripts: jsonLd.map((o) => ({ type: "application/ld+json", children: JSON.stringify(o) })),
   };
 }
@@ -158,6 +189,8 @@ export const businessJsonLd: JsonLd = {
   areaServed: [
     { "@type": "State", name: "Tamil Nadu" },
     { "@type": "City", name: "Chennai" },
+    { "@type": "City", name: "Coimbatore" },
+    { "@type": "City", name: "Madurai" },
     ...serviceAreas.map((a) => ({ "@type": "Place", name: `${a}, Chennai` })),
   ],
   knowsAbout: services.map((s) => s.title),
@@ -187,7 +220,11 @@ export const faqJsonLd: JsonLd = {
   })),
 };
 
-export function serviceJsonLd(service: { title: string; slug: string; description: string }): JsonLd {
+export function serviceJsonLd(service: {
+  title: string;
+  slug: string;
+  description: string;
+}): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -196,7 +233,12 @@ export function serviceJsonLd(service: { title: string; slug: string; descriptio
     url: `${siteUrl}/services/${service.slug}`,
     serviceType: service.title,
     provider: { "@id": `${siteUrl}/#business` },
-    areaServed: { "@type": "State", name: "Tamil Nadu" },
+    areaServed: [
+      { "@type": "City", name: "Chennai" },
+      { "@type": "City", name: "Coimbatore" },
+      { "@type": "City", name: "Madurai" },
+      { "@type": "State", name: "Tamil Nadu" },
+    ],
   };
 }
 
@@ -210,5 +252,68 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonL
       name: it.name,
       item: `${siteUrl}${it.path}`,
     })),
+  };
+}
+
+/** FAQ rich results for any page with its own questions. */
+export function faqPageJsonLd(items: { q: string; a: string }[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** A service delivered to a place (city or district page), by our business. */
+export function placeServiceJsonLd({
+  name,
+  path,
+  description,
+  place,
+  placeType = "City",
+}: {
+  name: string;
+  path: string;
+  description: string;
+  place: string;
+  placeType?: "City" | "AdministrativeArea";
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: `${siteUrl}${path}`,
+    serviceType: "Private investigation",
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: { "@type": placeType, name: place },
+  };
+}
+
+/** Blog post markup. */
+export function articleJsonLd(post: {
+  title: string;
+  description: string;
+  slug: string;
+  published: string;
+  updated?: string;
+}): JsonLd {
+  const url = `${siteUrl}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.published,
+    dateModified: post.updated ?? post.published,
+    image: ogImage,
+    author: { "@id": `${siteUrl}/#business` },
+    publisher: { "@id": `${siteUrl}/#business` },
   };
 }
